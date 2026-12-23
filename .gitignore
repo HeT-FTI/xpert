@@ -1,0 +1,74 @@
+# build system related
+/.idea/
+/cmake-build-debug/
+.envs
+node_modules/
+__pycache__/
+*.pyc
+
+# process artifacts (audit/plan docs live in the working copy only)
+/workspace/
+
+# agent-skill adapter views (generated; canonical source is .github/skills).
+# Optional views are links; `.agents/skills` is NOT ignored here, because this
+# repository commits a byte-identical copy of it (sync-template.yml materialised the
+# copy at instantiation and skillkit validate rejects drift). Ignoring it would hide
+# every file added to that copy from `git add -A` -- the rule hid 39 tracked paths.
+# Regenerate both views with: python .github/skills/_shared/skillkit/cli.py sync --view-mode copy
+/.claude/skills
+/.codex/skills
+/.github/skills/_shared/.skillkit/
+
+# .vscode/: the shared files ARE committed (extensions.json / settings.json / tasks.json);
+# machine-local editor state stays out
+.vscode/launch.json
+.vscode/*.code-workspace
+.vscode/ipch/
+
+# doc system related
+# The two build/ trees are generated output, not sources: `python3 docs/build.py`
+# renders both sites (en + zh, Sphinx + Doxygen) from the tracked `docs/**/source`,
+# `docs/doxygen/dox`, `docs/images` and `docs/sphinx/locales`, and reproduces a
+# byte-identical site in a fresh clone -- verified by cloning this repository and
+# running that one command. Nothing is committed from them, so a clone is always
+# rebuilt from the same inputs rather than reading HTML that outlived its page.
+/docs/_cache/
+/docs/doxygen/build/
+/docs/sphinx/build/
+# `source/_static` and `source/_templates` are NOT ignored. Nothing generates into them --
+# `custom.css` and `sidebar.js` are hand-written and referenced from `conf.py` -- and the rule
+# that used to list them here is why a new stylesheet or script could sit untracked on the
+# author's disk while the build passed locally and CI had no such file. `custom.css` was
+# force-added years of commits ago, which is exactly the shape of a rule that was wrong.
+
+# test framework
+/test_package/test/export/
+/test_package/build/
+CMakeUserPresets.json
+
+# megalinter reports
+/megalinter-reports/
+mega-linter.log
+# upstream template leftovers — kept on disk, kept out of the repository. None of them is
+# referenced by a page, a workflow or a gate; the untracking itself is the removal.
+# Paths, not names: a bare `ALL_logo.jpg` would hide a file of that name anywhere later.
+/docs/images/ALL_logo.jpg
+/docs/images/ALL_icon1.jpg
+/docs/images/IN_icon2.jpg
+/docs/images/OUT_icon3.jpg
+/docs/images/OUT_demo1.jpg
+/docs/images/OUT_demo2.jpg
+/docs/images/OUT_demo3.jpg
+/docs/sphinx/images/ALL_logo.jpg
+/docs/sphinx/images/ALL_icon1.jpg
+/docs/sphinx/images/OUT_icon3.jpg
+/docs/sphinx/images/OUT_demo1.jpg
+/docs/sphinx/images/OUT_demo2.jpg
+/docs/sphinx/images/OUT_demo3.jpg
+/docs/doxygen/images/ALL_logo.jpg
+/docs/doxygen/images/ALL_icon1.jpg
+/docs/doxygen/images/IN_icon2.jpg
+/docs/sphinx/.readthedocs.yaml
+/docs/sphinx/make.bat
+/test_package/qemu/build_cases10_linux.sh
+/.github/misc/Codegen-Starter.txt

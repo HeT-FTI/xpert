@@ -1,0 +1,70 @@
+{
+  "name": "xpert",
+  "target": "auto",
+  "version": "0.1.0",
+  "scaffold": "0.3.11",
+  "team": "HeT-FTI",
+  "license": "Apache-2.0",
+  "description": "xpert: a general expert-system framework with a deterministic rule engine and a Bayesian adaptive engine (dual engines per domain).",
+  "authors": ["Meng WANG <meng.wang@szhittech.com>"],
+  "maintainers": ["Meng WANG <meng.wang@szhittech.com>"],
+  "topics": ["expert-system", "rule-engine", "bayesian", "embedded", "library"],
+  "url": "https://github.com/HeT-FTI/xpert.git",
+  "homepage": "https://github.com/HeT-FTI/xpert",
+  "cmake_version": "4.2.3",
+  "build_cppstd": "17",
+  "build_cstd": "11",
+  "build_type": "Debug",
+  "activate_code_coverage": true,
+  "coverage": {
+    "core_scopes": ["include/xpert/core/"],
+    "floors": {
+      "Linux": {"all": 85, "core": 95},
+      "macOS": {"all": 85, "core": 95}
+    }
+  },
+  "is_shared": false,
+  "is_header": false,
+  "generate_modules_inplace": false,
+  "std_modules": "iostream",
+  "user_modules": "",
+  "dependencies": {
+    "common": {},
+    "c": {},
+    "cpp": {
+      "etl": ["etl::etl"]
+    },
+    "infra": {"GTest": ["gtest::gtest"], "pybind11": ["pybind11::module"]}
+  },
+  "component_requires": {"xpert_c": ["xpert_cpp"]},
+  "baremetal_white_list": ["etl"],
+  "doc_languages": ["en", "zh"],
+  "doc_versions": ["0.1.0"],
+  "doc_doxygen_folders": ["include", "src", "docs/doxygen/dox"],
+  "doc_doxygen_suffix": ["h", "c", "hpp", "cpp", "dox", "cxx", "expected"],
+  "trigger_tests": true,
+  "saving_tests_log": true,
+  "enable_python_bindings": true,
+  "on_board_validation": {
+    "os": ["Linux", "baremetal"],
+    "profile_arch": [
+      "cortex-a7",
+      "cortex-a53",
+      "cortex-a55",
+      "cortex-a76",
+      "cortex-m3",
+      "cortex-m7",
+      "cortex-m33"
+    ],
+    "toolchain_version": ["11.3.rel1"]
+  },
+  "workflow_triggers": {
+    "build": true,
+    "tests": true,
+    "release": true,
+    "docs": true,
+    "security_scan": true,
+    "cross_compile": true,
+    "on_board": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source_sha256": {
+    "include/xpert/examples/dishwasher.hpp": "2c167b82d77cb66338580ff8c9d2133aaf49433cf46af929e855b7d6b0c0e26e",
+    "include/xpert/examples/dryer.hpp": "63582e2815c7fe336e7ba66daa45f234f86fdef6a75e514cfdeb3d40dd4e2915",
+    "include/xpert/examples/ev_charging.hpp": "9c91d330fb5172a4bce8c9cde282d34701f7e35669f1708c50cf797b8bf14c87",
+    "include/xpert/examples/hvac_mode.hpp": "01b9270e3843b74c1dc0ce1f389c8d4f0dd7ca06f0d610287a370a1d9e7b6da6",
+    "include/xpert/examples/irrigation.hpp": "b3127cdbbcf27a25e8005fa97a7144261708d16cd7359d5c4aefe7a0c58519d6",
+    "include/xpert/examples/maintenance.hpp": "ca147681212fa6d71f4f2fad68c065518a238553b14d5ca3566ea18b8e48c36c",
+    "include/xpert/examples/refrigerator.hpp": "da17ec92cd91ba907cef0916a9b573d752ab92c06dd2848f56a8a09892d1d7d7",
+    "include/xpert/examples/triage.hpp": "2118c5de2dff36ec4cb5eff41ed0fc9c8d6de22a2ab3007866c5762e035d7dfa",
+    "include/xpert/examples/washing_machine/rule_pack.hpp": "8a5b5a40185e5b7fbc0151e7dd1b9b469d21d53f0bf0e7df2ef00224ba0bb267",
+    "include/xpert/examples/water_heater.hpp": "9a6d9fe33e95398b615b636bb6dfc0d163786e3c688b785a275ff959d81f2071",
+    "include/xpert/pack/manifest.hpp": "7f5f9f32cc4a8949d5f724479067ad262c02bb7c55da56effa0824fd6577f9da"
+  }
+}

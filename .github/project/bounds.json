@@ -1,0 +1,204 @@
+{
+  "_comment": [
+    "Q4: a fixed-capacity container is a contract, so it needs an upper-bound rejection",
+    "path and a test that proves the rejection. Five of the six containers below had",
+    "neither, and two were memory corruption, measured before a single rule was written:",
+    "an ASan build fed 72 fields to `Observation` reported `WRITE of size 64` past a stack",
+    "object, and `WashingRulePack::evaluate` with `item_count = 40` reported a `READ of",
+    "size 1` past `items[32]`. The rejection channel already existed and had never been",
+    "used: `parse` returns `Expected<WashRequest>` and never returned `fail(...)`.",
+    "`state` has no third value. `guarded` means a guard and a test are both named and the",
+    "gate re-checks them; `defective` means neither, and it must carry `why` and `trigger`",
+    "so the gap is a recorded fact instead of a green tick. Every run prints the defective",
+    "ids, so this inventory cannot go quiet.",
+    "`guards` lists the fragments the guard must still contain. A comment that talks about",
+    "the bound is not a guard: the fragments are executable lines.",
+    "`scan` is where B4 looks for a seventh container. An undeclared fixed-capacity array",
+    "or vector there is red, so the inventory cannot grow by accident -- and cannot shrink",
+    "by deleting an entry, because B1 re-reads every declaration.",
+    "A capacity reached through a symbol is declared `derived`: the C++ constant is defined from the C macro (`via`) and the macro is read out of `via_file`. B6 then refuses a second bare extent for the same element type and value, so `Garment items[32]` cannot survive next to a `kMaxLoadItems` that says 32 -- and the copy that filled the literal while the guard checked the macro is exactly how the frozen ABI would have been overflowed by a one-line change to the public limit."
+  ],
+  "schema": 1,
+  "scan": [
+    "include/xpert"
+  ],
+  "containers": [
+    {
+      "id": "observation-fields",
+      "declares": "include/xpert/core/observation.hpp",
+      "container": "etl::vector<ObservedField, kMaxObservationFields>",
+      "capacity": {
+        "symbol": "kMaxObservationFields",
+        "value": 64,
+        "form": "constant"
+      },
+      "writer": "include/xpert/core/observation.hpp",
+      "state": "guarded",
+      "guard": {
+        "file": "include/xpert/core/observation.hpp",
+        "must_contain": [
+          "if (fields_.size() >= kMaxObservationFields) {",
+          "return fail(XPERT_ERR_RANGE);"
+        ]
+      },
+      "test": {
+        "file": "test_package/test/unit/bounds_test.cpp",
+        "must_contain": [
+          "kMaxObservationFields"
+        ],
+        "expects_error": "XPERT_ERR_RANGE",
+        "asserts_in": "ObservationRefusesTheFieldPastItsCapacity"
+      }
+    },
+    {
+      "id": "registry-entries",
+      "declares": "include/xpert/core/registry.hpp",
+      "container": "etl::vector<FieldDecl, kMaxRegistryEntries>",
+      "capacity": {
+        "symbol": "kMaxRegistryEntries",
+        "value": 128,
+        "form": "constant"
+      },
+      "writer": "include/xpert/core/registry.hpp",
+      "state": "guarded",
+      "guard": {
+        "file": "include/xpert/core/registry.hpp",
+        "must_contain": [
+          "if (entries_.size() >= kMaxRegistryEntries) {",
+          "return fail(XPERT_ERR_RANGE);"
+        ]
+      },
+      "test": {
+        "file": "test_package/test/unit/bounds_test.cpp",
+        "must_contain": [
+          "kMaxRegistryEntries"
+        ],
+        "expects_error": "XPERT_ERR_RANGE",
+        "asserts_in": "RegistryRefusesTheEntryPastItsCapacity"
+      }
+    },
+    {
+      "id": "vocabulary-fields",
+      "declares": "include/xpert/pack/vocabulary.hpp",
+      "container": "etl::vector<FieldSpec, kMaxVocabularyFields>",
+      "capacity": {
+        "symbol": "kMaxVocabularyFields",
+        "value": 64,
+        "form": "constant"
+      },
+      "writer": "include/xpert/pack/vocabulary.hpp",
+      "state": "guarded",
+      "guard": {
+        "file": "include/xpert/pack/vocabulary.hpp",
+        "must_contain": [
+          "if (c.size() >= kMaxVocabularyFields) {",
+          "return fail(XPERT_ERR_RANGE);"
+        ]
+      },
+      "test": {
+        "file": "test_package/test/unit/bounds_test.cpp",
+        "must_contain": [
+          "kMaxVocabularyFields"
+        ],
+        "expects_error": "XPERT_ERR_RANGE",
+        "asserts_in": "VocabularyRefusesTheFieldPastItsCapacity"
+      }
+    },
+    {
+      "id": "output-fields",
+      "declares": "include/xpert/engine/rule/rule.hpp",
+      "container": "std::array<FieldValue, kMaxOutputFields>",
+      "capacity": {
+        "symbol": "kMaxOutputFields",
+        "value": 64,
+        "form": "constant"
+      },
+      "writer": "include/xpert/engine/rule/rule.hpp",
+      "state": "guarded",
+      "guard": [
+        {
+          "file": "include/xpert/engine/rule/rule.hpp",
+          "must_contain": [
+            "if (!written.has_value()) {",
+            "if (n > buffer_.size()) {",
+            "return fail(XPERT_ERR_RANGE);"
+          ]
+        },
+        {
+          "file": "include/xpert/examples/washing_machine/rule_pack.hpp",
+          "must_contain": [
+            "if (out.size() < needed) {",
+            "return fail(XPERT_ERR_RANGE);"
+          ]
+        }
+      ],
+      "test": {
+        "file": "test_package/test/unit/bounds_test.cpp",
+        "must_contain": [
+          "kMaxOutputFields"
+        ],
+        "expects_error": "XPERT_ERR_RANGE",
+        "asserts_in": "RuleEngineRefusesAPackThatOverreportsItsFieldCount"
+      },
+      "why": "the rejection is two-sided and both sides are held: decide refuses a count it cannot fit (I-1) and the pack refuses before writing the field it has no room for (I-3), so a pack that writes first and looks afterwards is red in the file that changed"
+    },
+    {
+      "id": "load-items",
+      "declares": "include/xpert/examples/washing_machine/types.hpp",
+      "container": "Garment items[kMaxLoadItems]",
+      "capacity": {
+        "symbol": "kMaxLoadItems",
+        "value": 32,
+        "form": "derived",
+        "via": "XPERT_WASHING_MAX_ITEMS",
+        "via_file": "include/xpert/examples/washing_machine/washing_api.h",
+        "symbol_file": "include/xpert/examples/washing_machine/types.hpp"
+      },
+      "writer": "include/xpert/examples/washing_machine/rule_pack.hpp",
+      "state": "guarded",
+      "guard": {
+        "file": "include/xpert/examples/washing_machine/rule_pack.hpp",
+        "must_contain": [
+          "if (raw < 0 || raw > static_cast<std::int64_t>(kMaxLoadItems)) {",
+          "if (req.item_count > kMaxLoadItems) {"
+        ]
+      },
+      "test": {
+        "file": "test_package/test/unit/bounds_test.cpp",
+        "must_contain": [
+          "kMaxLoadItems"
+        ],
+        "expects_error": "XPERT_ERR_RANGE",
+        "asserts_in": "WashingParseRefusesOneItemPastTheLoadSlots"
+      }
+    },
+    {
+      "id": "derived-garments",
+      "declares": "include/xpert/examples/washing_machine/rule_pack.hpp",
+      "container": "DerivedGarment derived[kMaxLoadItems]",
+      "capacity": {
+        "symbol": "kMaxLoadItems",
+        "value": 32,
+        "form": "derived",
+        "via": "XPERT_WASHING_MAX_ITEMS",
+        "via_file": "include/xpert/examples/washing_machine/washing_api.h",
+        "symbol_file": "include/xpert/examples/washing_machine/types.hpp"
+      },
+      "writer": "include/xpert/examples/washing_machine/rule_pack.hpp",
+      "state": "guarded",
+      "guard": {
+        "file": "include/xpert/examples/washing_machine/rule_pack.hpp",
+        "must_contain": [
+          "DerivedGarment derived[kMaxLoadItems]{};",
+          "if (req.item_count > kMaxLoadItems) {"
+        ]
+      },
+      "test": {
+        "file": "test_package/test/unit/bounds_test.cpp",
+        "must_contain": [
+          "kMaxLoadItems"
+        ]
+      }
+    }
+  ]
+}

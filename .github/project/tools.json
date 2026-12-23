@@ -1,0 +1,151 @@
+{
+  "_comment": [
+    "Q7: a version that is printed but never compared is a log line, not a gate. `gates.py`",
+    "already prints clang-format and clang-tidy at the top of each run; nothing compared",
+    "either against a pin, and one of them had no pin to compare against at all.",
+    "",
+    "Three pin forms, and the difference matters:",
+    "  exact     a literal the installer must contain; T1 reds when it is removed, T4 reds",
+    "            when the version on PATH disagrees, T5 reds when any other install line",
+    "            omits it",
+    "  metadata  the pin lives in metadata.json because conan consumes it there -- there is",
+    "            no installer line to annotate",
+    "  null      no pin, and that is a debt rather than a decision: T2 requires `why` and",
+    "            `exit`, and every run prints the list. A silent float is the thing this file",
+    "            exists to refuse.",
+    "",
+    "`invoker` is where discovery starts: the template's own gate runner names the tools it",
+    "needs through `_require('name')`, so a tool added there without a declaration here is red",
+    "in the commit that adds it (T3). Writing the list by hand would have recreated exactly",
+    "the drift this directory is for.",
+    "",
+    "Why clang-format and clang-tidy will never share a pin: they are separate PyPI projects",
+    "with independent release cadences. clang-format publishes up to 23.1.5, clang-tidy up to",
+    "23.1.6, and no version number is published by both. The apt install was the only thing",
+    "making them look synchronised, and it was an illusion.",
+    "`configs` is what T6 reads: a key whose YAML form folds a block (`Key: >`) turns every indented `#` line into content, and a comment that becomes a check pattern disables the check it was meant to introduce. The rule is static -- it needs no tool on PATH -- so it runs on every clean clone, which is the only reason it can be trusted on the CI runner that installs nothing.",
+    "`provision: \"pip\"` is how a pin reaches PATH where the gates run: `provision.py` reads this file, installs `<id>==<pin>` only when the binary on PATH does not already match, and names every tool that has no route. It holds no version literal, so a pin is never restated -- and a hardcoded one would be caught by T4, which compares the result against the pin. cmake has no route because its 4.2.3 is a conan build_require (see compare:none); gitleaks has none because it ships as a GitHub release tarball, not a wheel."
+  ],
+  "schema": 1,
+  "invoker": {
+    "file": ".github/misc/gates.py",
+    "pattern": "_require\\('([a-z0-9-]+)'"
+  },
+  "install_verbs": [
+    "apt-get install",
+    "pip install",
+    "choco install",
+    "brew install"
+  ],
+  "tools": [
+    {
+      "id": "clang-format",
+      "pin": "23.1.0",
+      "pin_form": "exact",
+      "version_arg": "--version",
+      "installs": [
+        {
+          "file": ".github/workflows/security-linters.yml",
+          "must_contain": "clang-format==23.1.0"
+        }
+      ],
+      "provision": "pip",
+      "why": "the formatting gate is only meaningful if the binary is the one the tree was formatted with; apt ships 18, which cannot parse the Language: C section the configs use, so this is a pip pin"
+    },
+    {
+      "id": "clang-tidy",
+      "pin": "23.1.6",
+      "pin_form": "exact",
+      "version_arg": "--version",
+      "installs": [
+        {
+          "file": ".github/workflows/security-linters.yml",
+          "must_contain": "clang-tidy==23.1.6"
+        }
+      ],
+      "provision": "pip",
+      "why": "apt's clang-tidy floated with the runner image, and a release changes the check set, so WarningsAsErrors could turn a new check into a red build on a tree nobody touched; the pip wheel carries the binary and its version prints on the second line, which is why T4 reads the whole output"
+    },
+    {
+      "id": "cmake",
+      "pin": "4.2.3",
+      "pin_form": "metadata",
+      "version_arg": "--version",
+      "installs": [
+        {
+          "file": "metadata.json",
+          "must_contain": "\"cmake_version\": \"4.2.3\""
+        }
+      ],
+      "why": "conan consumes the pin as a build_requires, so the number lives in metadata.json rather than on an installer line",
+      "compare": "none",
+      "compare_why": "the 4.2.3 is a conan build_require, so the pinned cmake lives in the conan cache; the cmake on PATH is the distribution's (3.28.3 on ubuntu-24.04) and comparing it would report a correct machine as broken"
+    },
+    {
+      "id": "ruff",
+      "pin": "0.14.10",
+      "pin_form": "exact",
+      "version_arg": "--version",
+      "installs": [
+        {
+          "file": ".github/workflows/security-linters.yml",
+          "must_contain": "ruff==0.14.10"
+        }
+      ],
+      "provision": "pip",
+      "why": "the gate scripts under .github/project/ decide every other claim in this repository and no linter read one of them: .mega-linter.yml enables C,CPP with FILTER_REGEX_INCLUDE of (include|src)/, so its counts are the same 44 files gates.py format covers. ruff is the linter because a rule-set change in a different release can turn an untouched tree red, which is the same reason clang-tidy is pinned rather than trusted to apt"
+    },
+    {
+      "id": "conan",
+      "pin": "2.31.2",
+      "pin_form": "exact",
+      "version_arg": "--version",
+      "installs": [
+        {
+          "file": ".github/workflows/ci-build-test.yml",
+          "must_contain": "conan==2.31.2"
+        },
+        {
+          "file": ".github/workflows/ci-orchestrator.yml",
+          "must_contain": "conan==2.31.2"
+        }
+      ],
+      "provision": "pip",
+      "why": "a conan minor change alters the graph a build resolves; the package must build with the version the CI builds it with"
+    },
+    {
+      "id": "gitleaks",
+      "pin": "8.18.4",
+      "pin_form": "exact",
+      "version_arg": "version",
+      "installs": [
+        {
+          "file": ".github/workflows/security-linters.yml",
+          "must_contain": "gitleaks_8.18.4_linux_x64"
+        }
+      ],
+      "why": "the release asset URL carries the version, so the pin is verifiable from the workflow text alone"
+    },
+    {
+      "id": "git",
+      "pin": null,
+      "version_arg": "--version",
+      "why": "the project gates read history and build scratch repositories; every supported ubuntu/macos runner ships a git that speaks the plumbing these gates use",
+      "exit": "when a gate starts depending on a git behaviour that changed across versions, declare the minimum here instead of assuming the runner's"
+    },
+    {
+      "id": "python3",
+      "pin": null,
+      "version_arg": "--version",
+      "why": "ci-build-test.yml pins 3.12 for the build, but the project-gates job runs on the runner's default interpreter, and the gate scripts use nothing newer than 3.9 syntax",
+      "exit": "pin `python-version` in the project-gates job if a gate ever needs a language feature, and declare it here at the same time"
+    }
+  ],
+  "configs": [
+    {
+      "file": ".github/misc/.clang-tidy",
+      "key": "Checks",
+      "why": "the whole check set lives in one folded scalar; a comment inside it silently removes every pattern after it"
+    }
+  ]
+}

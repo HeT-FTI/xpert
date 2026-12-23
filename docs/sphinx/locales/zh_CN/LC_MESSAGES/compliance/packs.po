@@ -1,0 +1,116 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 20:23+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/compliance/packs.rst:2 02d7d9adf4d7438b920ed33a5fefd658
+msgid "Per-domain fidelity"
+msgstr "每域保真度"
+
+#: ../../source/compliance/packs.rst:4 eeb38f012bad4b1883655eb1c3644745
+msgid ""
+"Every domain pack declares its fidelity in code (``PackManifest``), and "
+"that declaration is the single source of truth for the compliance pages. "
+"The table below is rendered from "
+"``docs/sphinx/source/_data/compliance/packs/*.yml``, a mirror that "
+"``.github/project/docs/compliance.py`` generates from ``PackManifest`` "
+"and that is committed. The mirror is tracked, so a missing entry fails "
+"the docs build instead of degrading to a notice, and "
+"``.github/project/docsurface_gate.py`` refuses a mirror that has drifted "
+"from its sources."
+msgstr ""
+"每个域包在代码（``PackManifest``）中声明其保真度，该声明是合规页的单一事实源。下表由 "
+"``docs/sphinx/source/_data/compliance/packs/*.yml`` 渲染——该镜像由 "
+"``.github/project/docs/compliance.py`` 从 ``PackManifest`` 生成并 "
+"**入库**。镜像入库后，缺条目会使文档构建失败，而不再降级为提示；``.github/project/docsurface_gate.py`` "
+"会拒绝与来源脱节的镜像。"
+
+#: ../../source/compliance/packs.rst:13 2d25f0ef86f6497e9de63e8d65893dbd
+msgid "Fidelity levels"
+msgstr "保真度级别"
+
+#: ../../source/compliance/packs.rst:19 0c39446db2154674af26688fc41f9374
+msgid "Level"
+msgstr "级别"
+
+#: ../../source/compliance/packs.rst:20 25e8ed5a294f453f9aef1129d3e3ecdb
+msgid "Applies to"
+msgstr "适用于"
+
+#: ../../source/compliance/packs.rst:21 2071b61be78949af834498f532a6fec0
+msgid "Meaning and documentation posture"
+msgstr "含义与文档口径"
+
+#: ../../source/compliance/packs.rst:22 f12ab7ff32334800bf7e68d4a0c36c99
+msgid "**Reference-aligned**"
+msgstr "**参考对齐**"
+
+#: ../../source/compliance/packs.rst:23 4ec6a6dc9e834282bf402bfde4ecf5e1
+msgid "washing machine (rule engine)"
+msgstr "洗衣机（规则引擎）"
+
+#: ../../source/compliance/packs.rst:24 2d7b7ac191d04595b76eb7a06064331f
+msgid ""
+"a complete prior study exists and the rules *are* the spec; verified by "
+"Python parity; may give a parameter table and its basis"
+msgstr "已有完整前期研究，规则 *即* 规格；经 Python parity 验证；可给出参数表与依据"
+
+#: ../../source/compliance/packs.rst:26 fd49cb5b95a240ed8b1503bd644f267d
+msgid "**Uncalibrated example**"
+msgstr "**未标定示例**"
+
+#: ../../source/compliance/packs.rst:27 6caa7c5352624654b69c25a75c8f4458
+msgid ""
+"dishwasher, dryer, ev charging, hvac mode, irrigation, maintenance, "
+"refrigerator, triage, water heater (rule + Bayesian schema)"
+msgstr "洗碗机、烘干机、EV 充电、空调、灌溉、维护、冰箱、工作项分诊、热水器（规则 + 贝叶斯 schema）"
+
+#: ../../source/compliance/packs.rst:28 19c7dbf442d84b9292622ebe12033d68
+msgid ""
+"runnable, explainable, extensible starting point; **no accuracy "
+"claimed**, marked \"unverified\""
+msgstr "可运行、可解释、可扩展的起点；**不声称精度**，标记为「未验证」"
+
+#: ../../source/compliance/packs.rst:31 13b11115e8764fdea7a7f0672527da0f
+msgid ""
+"The washing-machine Bayesian pack is marked ``validity=Unverified``: it "
+"has verified that *implementation equals contract* (differential "
+"equivalence + golden samples), but not that *contract equals the real "
+"world* (it was trained on synthetic data). The wording is \"correctness "
+"verified, accuracy unverified\"."
+msgstr ""
+"洗衣机贝叶斯包标记为 ``validity=Unverified``：已验证 *实现等于契约* （差分等价 + 黄金样例），但未验证 "
+"*契约等于真实世界* （它用合成数据训练）。口径为「已验证正确性，未验证准确性」。"
+
+#: ../../source/compliance/packs.rst:37 bbb34b28479040408df6e8f436863391
+msgid "Current packs"
+msgstr "当前域包"
+
+#: ../../source/compliance/packs.rst:41 e0d9fe26da794cbaa61dca7bf2f18502
+msgid ""
+"The eight-industry registry rendered from the same mirror is on "
+":doc:`industries`."
+msgstr "由同一镜像渲染的八行业登记表见 :doc:`industries`。"
+
+#~ msgid "**F1 frozen**"
+#~ msgstr "**F1 定稿**"
+
+#~ msgid "**F2 skeleton**"
+#~ msgstr "**F2 贯通**"
+

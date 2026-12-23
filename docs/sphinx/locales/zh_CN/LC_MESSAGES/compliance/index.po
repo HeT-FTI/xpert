@@ -1,0 +1,156 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-08 20:23+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/compliance/index.rst:2 63c414121b4b498689f37846a53162ed
+msgid "Compliance"
+msgstr "合规"
+
+#: ../../source/compliance/index.rst:4 45442224e5a0431593a7008e84c1c8de
+msgid ""
+"This section answers one question: **which sentence about compliance may "
+"this project put in front of which reader today?** It does not answer "
+"\"what would we have to buy to say more\" — that is :doc:`evidence`, and "
+"it does not answer \"what does my industry ask first\" — that is "
+":doc:`industries`."
+msgstr ""
+"本节只回答一个问题：**今天这个项目可以把哪一句关于合规的话、放在哪一位读者面前？** 它不回答「为了多说一句要买什么」——那是 "
+":doc:`evidence`；也不回答「我这个行业最先问什么」——那是 :doc:`industries`。"
+
+#: ../../source/compliance/index.rst:9 e8c59a51186e4191ac33042c225521d6
+msgid ""
+"xpert is an **expert-system framework** (deterministic rule engine + "
+"optional Bayesian preference engine), not a control library. The "
+"compliance position is therefore anchored in the four evidence levels of "
+":doc:`evidence` and the per-domain fidelity of :doc:`packs`, not in a "
+"safety-integrity ladder."
+msgstr ""
+"xpert 是一个 **专家系统框架** （确定性规则引擎 + 可选的贝叶斯偏好引擎），不是控制库。因此合规立场锚定在 "
+":doc:`evidence` 的四级证据与 :doc:`packs` 的逐域保真度上，而不是某条安全完整性等级阶梯。"
+
+#: ../../source/compliance/index.rst:15 999dc7f7a0a64b2cb0a54f747ecd0848
+msgid "Four readers, four pages"
+msgstr "四位读者，四个页面"
+
+#: ../../source/compliance/index.rst:30 72896c85a36743c09bcc105fd183a58c
+msgid "Who is asking"
+msgstr "谁在问"
+
+#: ../../source/compliance/index.rst:31 1256ca51c802437a92cc4ebbaa1f588d
+msgid "Go to"
+msgstr "去这一页"
+
+#: ../../source/compliance/index.rst:32 b89f2e904ad94c49be9a0d1b3a5ede78
+msgid "What that page gives"
+msgstr "那一页给什么"
+
+#: ../../source/compliance/index.rst:33 db04dbade87d4367be3e625fb5d74078
+msgid "A safety engineer in one industry"
+msgstr "某个行业的安全工程师"
+
+#: ../../source/compliance/index.rst:34 4b9311cfdd0148cf9c00df8d204d39d0
+msgid ":doc:`industries`"
+msgstr ":doc:`industries`"
+
+#: ../../source/compliance/index.rst:35 dc330b6b038845e8a7af5632d262d2cd
+msgid ""
+"eight cards, one per industry: what they ask, what they actually read, "
+"what can be given today, and what is missing"
+msgstr "八张卡片，一行业一张：他们问什么、实际读什么、今天能给什么、还缺什么"
+
+#: ../../source/compliance/index.rst:37 8f5fc5988a704000bafbcaf8137da61e
+msgid "A verification or evidence reviewer"
+msgstr "验证或证据审阅人"
+
+#: ../../source/compliance/index.rst:38 1ee5bedb03b34b5c8e91609e2c2f221a
+msgid ":doc:`evidence`"
+msgstr ":doc:`evidence`"
+
+#: ../../source/compliance/index.rst:39 243344a5f10b45f184bae1cf5c9efb54
+msgid ""
+"the E1–E4 evidence levels and the four gaps that no amount of tooling can"
+" close"
+msgstr "E1–E4 四级证据，以及再多工具也弥合不了的四个缺口"
+
+#: ../../source/compliance/index.rst:41 f7fded2b84144c70af801da8041aaef0
+msgid "A domain integrator deciding reuse"
+msgstr "决定是否复用的域集成者"
+
+#: ../../source/compliance/index.rst:42 b8000d54a26d476f94457e6182dd9c25
+msgid ":doc:`packs`"
+msgstr ":doc:`packs`"
+
+#: ../../source/compliance/index.rst:43 994c4eaa1cd44854becaf8de8ddb63fe
+msgid ""
+"how far each delivered domain has been verified, and the manifest claims "
+"that must hold"
+msgstr "每个已交付域的验证进展到哪一步，以及必须成立的清单声明"
+
+#: ../../source/compliance/index.rst:44 41ca1730e74a4703ba4d8af4dac1f955
+msgid "A customer's licence reviewer"
+msgstr "客户的许可证审阅人"
+
+#: ../../source/compliance/index.rst:45 d8c5b71c59bb41f2a019fc990eaf85ed
+msgid ":doc:`third-party`"
+msgstr ":doc:`third-party`"
+
+#: ../../source/compliance/index.rst:46 cef081b0cbc1499ab17a060c8617efc5
+msgid "every dependency with its licence and purpose"
+msgstr "每个依赖及其许可证与用途"
+
+#: ../../source/compliance/index.rst:49 5bbf152ec5c6422ea21d0064c2dff8fb
+msgid "The four sentences this project never says"
+msgstr "本项目永远不说的四句话"
+
+#: ../../source/compliance/index.rst:51 63995d9c7d8c47628231957ec669867e
+msgid ""
+"These are fixed. They are not softened by a modifier, and no page on this"
+" site may contradict them."
+msgstr "这四条是固定的。它们不会被修饰词软化，本站任何页面都不得与之矛盾。"
+
+#: ../../source/compliance/index.rst:54 36739dc8001548919b1d40bd9df02a23
+msgid ""
+"xpert does **not** claim any washing, sterilising, shrinkage, "
+"deformation, or no-damage outcome."
+msgstr "xpert **不** 声称任何洗涤、杀菌、缩水、变形或无损的结果。"
+
+#: ../../source/compliance/index.rst:56 cc07ba530a544e4f87c0b7e09098fd4e
+msgid ""
+"xpert does **not** claim that temperature or weight limits are enforced "
+"anywhere except a control layer outside this library."
+msgstr "xpert **不** 声称温度或重量限制会在任何地方被强制执行——除了本库之外的控制层。"
+
+#: ../../source/compliance/index.rst:58 806e5749a62949028ad8ae0462164b6b
+msgid ""
+"xpert does **not** claim Class B, SIL, ASIL, PL, or any medical-device "
+"classification."
+msgstr "xpert **不** 声称 Class B、SIL、ASIL、PL 或任何医疗器械分类。"
+
+#: ../../source/compliance/index.rst:60 7c015a952ba44253a760b0531880d9cc
+msgid ""
+"xpert does **not** claim \"AI-driven\" behaviour or automatic learning of"
+" user habits."
+msgstr "xpert **不** 声称「AI 驱动」的行为，也不声称会自动学习用户习惯。"
+
+#: ../../source/compliance/index.rst:63 d22fa93a5fc64b2f8a88e424f52dc351
+msgid ""
+"Any sentence of the form \"conforms to …\", \"certified …\", or "
+"\"supports Class …\" that appears on this site is a **demonstration of "
+"what may not be said**, never a claim this project makes."
+msgstr "本站出现的任何「符合……」「通过……认证」「支持 Class ……」式句子，都是 **对不可言之处的示范**，绝不是本项目的声称。"
+

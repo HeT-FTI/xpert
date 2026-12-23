@@ -1,0 +1,479 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 09:35+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/install.rst:2 2a5921f73d594ed3aebafc9432afa9d1
+msgid "Installing and consuming xpert"
+msgstr "安装并使用 xpert"
+
+#: ../../source/install.rst:4 53bd868f0b844e429c28a99b00d66766
+msgid ""
+"This page answers how a built package reaches a compiler, and what each "
+"failure looks like when it is nearly right. It does not answer what to do"
+" once the library links; that is :doc:`getting-started`."
+msgstr ""
+"本页回答一个构建好的包如何到达编译器，以及每种失败在「差一点就对」时是什么样子。它不回答库链接成功之后该做什么；那是 :doc:`getting-"
+"started`。"
+
+#: ../../source/install.rst:8 7671d179703e4a50bad3c70dbbc76109
+msgid "Page card"
+msgstr "页面卡片"
+
+#: ../../source/install.rst:13 8f426dda28d745199440e02c974403ed
+msgid "**Audience**"
+msgstr "**读者**"
+
+#: ../../source/install.rst:14 8d6e566ef28147d9925140b169665994
+msgid "an integrator who has to put this library into somebody else's build"
+msgstr "一位必须把这个库塞进别人构建系统里的集成者"
+
+#: ../../source/install.rst:15 82bde1aeaba844e9a7d85a403be6e3fc
+msgid "**Question**"
+msgstr "**问题**"
+
+#: ../../source/install.rst:16 24241659d089423385aab85ace55bf52
+msgid "how is the package consumed, and which failure is this one?"
+msgstr "这个包是怎么被消费的，而眼前这个失败是哪一个？"
+
+#: ../../source/install.rst:17 3cdad75f633b4f82ba87e9eb378810dc
+msgid "**Before you start**"
+msgstr "**开始之前**"
+
+#: ../../source/install.rst:18 547c161aff3d45e69b162e30e232ce2a
+msgid "Conan, CMake, a C++ compiler, and a C compiler only if you call the C ABI"
+msgstr "Conan、CMake、一个 C++ 编译器，只有你要调用 C ABI 时才需要一个 C 编译器"
+
+#: ../../source/install.rst:19 66fb345bf7e940df90978e3f86dfafa5
+msgid "**After this page**"
+msgstr "**读完本页**"
+
+#: ../../source/install.rst:20 113096dee85541bfb840ab07c8ef675e
+msgid ""
+"you can choose a route, predict the link line, and name the cause of five"
+" failures"
+msgstr "你能选一条路线、预判链接行，并说出五种失败的原因"
+
+#: ../../source/install.rst:22 b3f998cebce64ab4ae0f2f6839f3f36a
+msgid "**Evidence**"
+msgstr "**证据**"
+
+#: ../../source/install.rst:23 f9a6878e1a214d0e9a942771936235e4
+msgid "none — the claim ledger carries no packaging or install claim"
+msgstr "无 —— claim 账本里没有关于打包或安装的声明"
+
+#: ../../source/install.rst:24 5af11fddc9894cf89ea544c20b5e0a4b
+msgid "**Out of range**"
+msgstr "**超出范围**"
+
+#: ../../source/install.rst:25 53217d587ef943f5ad5c4c20fc206daa
+msgid ""
+"the first decision: :doc:`getting-started`; the call contract: "
+":doc:`reference/api`"
+msgstr "第一个决策：:doc:`getting-started`；调用契约：:doc:`reference/api`"
+
+#: ../../source/install.rst:29 3c09de50b7df4f37a987a221bde695d6
+msgid "The task"
+msgstr "任务"
+
+#: ../../source/install.rst:31 725c383487c34fc89c85645bd65408ba
+msgid ""
+"\"Installed\" has one test here: a consumer target of yours compiles, "
+"links, and runs. A package that a recipe built and a consumer cannot link"
+" is not installed, whatever the recipe reported."
+msgstr ""
+"「安装好了」在这里只有一个检验：你自己的一个消费方目标编译、链接、运行。一个 recipe 构建出来的包，消费方却链接不上，那就不算安装，无论 "
+"recipe 报告了什么。"
+
+#: ../../source/install.rst:36 4bd411facc1745bcaa4cac1d0dd78c19
+msgid "What you need"
+msgstr "你需要什么"
+
+#: ../../source/install.rst:38 ebabc76e5d84417ba291feeb84b63a96
+msgid ""
+"Three of the files below — ``metadata.json``, ``conanfile.py`` and "
+"``CMakeLists.txt`` — are outside the citation gate's file set "
+"(``citation_gate.py:74``): a pointer to one of them is a path, not a "
+"checked line."
+msgstr ""
+"下面这些文件里有三个——``metadata.json``、``conanfile.py`` 与 ``CMakeLists.txt`` "
+"——在引用门禁的文件集之外（``citation_gate.py:71``）：指向其中之一的是一个路径，不是一行被检查的代码。"
+
+#: ../../source/install.rst:47 20840f394e94490c902f8c1305f2c791
+msgid "Tool"
+msgstr "工具"
+
+#: ../../source/install.rst:48 66d27abbdfc5420787a6a4a8dab9ffbb
+msgid "What it must give you"
+msgstr "它必须给你什么"
+
+#: ../../source/install.rst:49 e0c05696f2414805a99aab5c0a5f966b
+msgid "Where that is declared"
+msgstr "这在哪里声明"
+
+#: ../../source/install.rst:50 ../../source/install.rst:82
+#: 6186ddd95b4643cfb8b4ee86818968ad ee82250c35d645c19f8aff4b1ef1d688
+msgid "Conan"
+msgstr ""
+
+#: ../../source/install.rst:51 2ca85fa3a5244379947a9ecb94876f86
+msgid ""
+"resolves the recipe and writes the toolchain and dependency config a "
+"consumer reads"
+msgstr "解析 recipe，并写出消费方读取的工具链与依赖配置"
+
+#: ../../source/install.rst:53 8d11b26ae347408dad33046f84101634
+msgid "``conanfile.py``"
+msgstr ""
+
+#: ../../source/install.rst:54 eac958dbf6874b7c9b68ac060a5299c2
+msgid "CMake"
+msgstr ""
+
+#: ../../source/install.rst:55 ebdd87b4f1ea457490c7fe87850b2c04
+msgid "finds the exported config and turns it into a target"
+msgstr "找到导出的配置，并把它变成一个目标"
+
+#: ../../source/install.rst:56 426111b22bd843eb9954cb002035b0c8
+msgid "``CMakeLists.txt``"
+msgstr ""
+
+#: ../../source/install.rst:57 4ce83f92c3334613badfb24ff3f8a866
+msgid "C++ compiler"
+msgstr "C++ 编译器"
+
+#: ../../source/install.rst:58 d2ca955017fa49b68e7c331351158a4a
+msgid "compiles the headers; the language level is read at configure time"
+msgstr "编译头文件；语言级别在 configure 时读取"
+
+#: ../../source/install.rst:59 1f7d233f396f47779f6715c7f63ce2c8
+msgid "``metadata.json``"
+msgstr ""
+
+#: ../../source/install.rst:60 9db4089e9c89481ebff849d955ae757f
+msgid "C compiler"
+msgstr "C 编译器"
+
+#: ../../source/install.rst:61 a52fd23cadab48d8a9616daa6a7b143c
+msgid "compiles a C consumer; the C surface is declared as a C11 ABI"
+msgstr "编译一个 C 消费方；C 接口面声明为 C11 ABI"
+
+#: ../../source/install.rst:62 6f611e63b1ac404fa271fbf9159f8de1
+msgid "``washing_api.h:7``"
+msgstr ""
+
+#: ../../source/install.rst:63 aed3d568ab03456394a16f556c640a93
+msgid "C++ runtime"
+msgstr "C++ 运行时"
+
+#: ../../source/install.rst:64 9a57e1cb9cb94e308d3375c47cfcbcaa
+msgid ""
+"the declarations are C, the implementation is C++, so a C program still "
+"links the C++ runtime"
+msgstr "声明是 C，实现是 C++，所以一个 C 程序仍然要链接 C++ 运行时"
+
+#: ../../source/install.rst:66 47def7e9063c44199efc2fe8ef77390c
+msgid "``xpert_api.h:13``"
+msgstr ""
+
+#: ../../source/install.rst:68 115ec153155048c8bf6ec104a4f6c378
+msgid ""
+"The C11 row is the only language level repeated here, because a C caller "
+"needs it before writing a line; the C++ level is declared once and read "
+"at configure time."
+msgstr "C11 是这里唯一被重复的语言级别，因为 C 调用方在写第一行之前就需要它；C++ 的级别只声明一次，在 configure 时读取。"
+
+#: ../../source/install.rst:73 20b57212c6aa472bb2e1562521974440
+msgid "Three ways to consume it"
+msgstr "三种消费方式"
+
+#: ../../source/install.rst:79 43322c60344b486eafb043361ebbf9bf
+msgid "You have"
+msgstr "你手上是"
+
+#: ../../source/install.rst:80 0a84128999c94c1cb33290fa4d0bd84a
+msgid "Do"
+msgstr "做法"
+
+#: ../../source/install.rst:81 00b947992c524625a19bfdd95ec75ba8
+msgid "Then"
+msgstr "然后"
+
+#: ../../source/install.rst:83 38120358209e4017af29f9e522bd00b6
+msgid "add the package to your ``requires()``"
+msgstr "把包加进你的 ``requires()``"
+
+#: ../../source/install.rst:84 a26d0ae793094a44921d57f31e654d10
+msgid ""
+"``find_package(xpert CONFIG REQUIRED)``, then ``target_link_libraries(app"
+" PRIVATE xpert::xpert)``"
+msgstr ""
+"先 ``find_package(xpert CONFIG REQUIRED)``，再 ``target_link_libraries(app "
+"PRIVATE xpert::xpert)``"
+
+#: ../../source/install.rst:86 d049f4e149984abeb8817796a208e936
+msgid "a generator folder, or an installed prefix"
+msgstr "一个 generator 文件夹，或一个已安装的前缀"
+
+#: ../../source/install.rst:87 7530c3f7994a48ffb16dcda1ee1b7bd2
+msgid "put it on ``CMAKE_PREFIX_PATH``"
+msgstr "把它放进 ``CMAKE_PREFIX_PATH``"
+
+#: ../../source/install.rst:88 166c99a880ee4aae98e4e85f9fc0f41c
+msgid "the same two calls and the same target"
+msgstr "同样两次调用、同一个目标"
+
+#: ../../source/install.rst:89 4bd887a49318443cadb4713d55c89d85
+msgid "the repository itself"
+msgstr "仓库本身"
+
+#: ../../source/install.rst:90 476d540932f348c6920da16ad1a92e60
+msgid "``add_subdirectory``"
+msgstr ""
+
+#: ../../source/install.rst:91 b69fb48b4b4c40f8b9d883bb46189b69
+msgid "the in-tree target names, **without** the ``xpert::`` prefix"
+msgstr "树内的目标名，**不带** ``xpert::`` 前缀"
+
+#: ../../source/install.rst:93 73705e0ee652429e8018f7c41fc41e90
+msgid ""
+"The prefix is added by the exported package config, not by the build "
+"tree. That is why the third route does not use it: a subdirectory build "
+"never runs the export step. ``CMakeLists.txt`` is where both facts are "
+"written, and the citation gate does not read it."
+msgstr ""
+"前缀是导出的包配置加上的，不是构建树加上的。这就是第三条路线不用它的原因：subdirectory 构建从不运行导出那一步。两件事都写在 "
+"``CMakeLists.txt`` 里，而引用门禁不读它。"
+
+#: ../../source/install.rst:98 ad55c81e077d4031b40274abd19ae391
+msgid ""
+"Link the target the export names, not a library file path. The export "
+"carries both components and an interface target over them, and they are "
+"not interchangeable: the C ABI lives in the C++ component, so a C program"
+" linking only the C component fails at its entry point. The recorded "
+"packaging proof goes the other way on purpose — it links only "
+"``xpert::xpert_cpp`` and adds no include path of its own, because what it"
+" has to prove is that a consumer compiles and links, not that the library"
+" does (``packaging_gate.py:31``)."
+msgstr ""
+"链接导出所命名的那个目标，不要链接某个库文件路径。导出带着两个组件，以及一个架在它们之上的接口目标，两者不可互换：C ABI 住在 C++ "
+"组件里，所以只链接 C 组件的 C 程序会在自己的入口处失败。记录在案的打包证明故意反着来——它只链接 "
+"``xpert::xpert_cpp``，也不自己加 include "
+"路径，因为它要证明的是消费方能编译、能链接，而不是库能（``packaging_gate.py:31``）。"
+
+#: ../../source/install.rst:106 473277cdeb3f40cfb2a96c5adc81432c
+msgid ""
+"A subdirectory build must also satisfy the public dependency itself: the "
+"headers include ``etl``, that include path arrives through the recipe "
+"when you consume the package, and in a subdirectory build nothing hands "
+"it to you (``packaging_gate.py:4``)."
+msgstr ""
+"subdirectory 构建还必须自己满足那个公开依赖：头文件 include 了 ``etl``，这个 include 路径在你消费包时经由 "
+"recipe 到达，而在 subdirectory 构建里没有任何东西把它递给你（``packaging_gate.py:4``）。"
+
+#: ../../source/install.rst:112 9bd7db6f461146bcb441e1ea3b7bc5d4
+msgid "A minimal program"
+msgstr "一个最小程序"
+
+#: ../../source/install.rst:114 3842c8248aa74c1095510c33b12a0384
+msgid ""
+"The program below is a C consumer. It is compiled as C and linked with "
+"the C++ driver, which is the pair of steps the documentation build itself"
+" performs on this same file (``docsexamples_gate.py:57``), so what is "
+"shown is the file that was compiled."
+msgstr ""
+"下面这个程序是一个 C 消费方。它按 C 编译，用 C++ "
+"驱动链接，正是文档构建对同一个文件所做的两步（``docsexamples_gate.py:57``），所以这里展示的就是那个被编译过的文件。"
+
+#: ../../source/install.rst:119 59e7eb4a5c5747d2a3da763120551689
+msgid ""
+"docs/sphinx/examples/getting_started.c — a C consumer, built as C and "
+"linked as C++"
+msgstr "docs/sphinx/examples/getting_started.c —— 一个 C 消费方，按 C 构建、按 C++ 链接"
+
+#: ../../source/install.rst:126 548ff5ba111a4910940b63ef8d0a9e9f
+msgid "Where the version numbers come from"
+msgstr "版本号从哪来"
+
+#: ../../source/install.rst:128 c81fe8a7917e4424a22d3d630fcf80fe
+msgid "Two numbers travel with the package, and neither can carry a check."
+msgstr "有两个数字随包同行，而两个都承载不了一道检查。"
+
+#: ../../source/install.rst:130 3e5a334010ec4349a88a1fe4f684e457
+msgid ""
+"``xpert_version_string`` returns a literal (``version.c:16``). It is not "
+"derived from the release metadata, and no gate compares the two, so a "
+"release that bumps one and not the other ships a library reporting a "
+"version it is not (``xpert_api.h:11``)."
+msgstr ""
+"``xpert_version_string`` "
+"返回一个字面量（``version.c:16``）。它不是从发布元数据推出来的，也没有门禁去比较两者，所以一次发布只改了其中一个、没改另一个，交付的库报告的版本就不是它本身（``xpert_api.h:11``）。"
+
+#: ../../source/install.rst:135 6a031fcb9e9e4e73aaacbbd87c3e5828
+msgid ""
+"``XPERT_ABI_VERSION`` is a protocol counter, not a version: the header "
+"calls it a compatibility marker that increments on a breaking change "
+"(``xpert_types.h:25``), and its value is 100 (``xpert_types.h:29``). It "
+"is compared only against the function that returns the same macro, so the"
+" comparison cannot fail (``xpert_types.h:11``). Treat it as a value to "
+"record, not a test to run."
+msgstr ""
+"``XPERT_ABI_VERSION`` "
+"是一个协议计数器，不是版本：头文件称它为一个兼容性标记，在破坏性变更时递增（``xpert_types.h:25``），它的值是 "
+"100（``xpert_types.h:29``）。它只与那个返回同一宏的函数相比较，所以这个比较不可能失败（``xpert_types.h:11``）。把它当作一个要记录的值，而不是一道要跑的测试。"
+
+#: ../../source/install.rst:142 60ad29bf2dfe4dbca41aff843dd879d5
+msgid ""
+"The package version is declared once, in ``metadata.json``; this page "
+"does not repeat it, because a second copy is the copy that goes stale."
+msgstr "包版本只在 ``metadata.json`` 里声明一次；本页不重复它，因为第二份拷贝就是会过时的那份。"
+
+#: ../../source/install.rst:146 8975322b7d014abea383ac46ddcac3ca
+msgid "How it goes wrong"
+msgstr "出错时是什么样"
+
+#: ../../source/install.rst:152 855e40589828476286056268676156df
+msgid "Symptom"
+msgstr "症状"
+
+#: ../../source/install.rst:153 9a522b4b38524fa28484af1282a26e49
+msgid "Cause"
+msgstr "原因"
+
+#: ../../source/install.rst:154 6b00fc5386c04923baf4092bc618aebf
+msgid "Check"
+msgstr "检查"
+
+#: ../../source/install.rst:155 db9da664b1e84b7aa8b3beec9cfb4d06
+msgid "a C program fails to link on ``__cxa_*`` or ``std::__`` symbols"
+msgstr "一个 C 程序在 ``__cxa_*`` 或 ``std::__`` 符号上链接失败"
+
+#: ../../source/install.rst:156 9710c94033084a44b2e0e81507fd63ab
+msgid ""
+"the target is being linked with the C driver. The declarations are C, the"
+" library is C++ (``xpert_api.h:13``)"
+msgstr "目标是拿 C 驱动链接的。声明是 C，库是 C++（``xpert_api.h:13``）"
+
+#: ../../source/install.rst:158 8ebdbc7e45e54e24a5f7a804d60867ba
+msgid "set the target's linker language to C++, or add one empty C++ file"
+msgstr "把目标的链接器语言设为 C++，或加一个空的 C++ 文件"
+
+#: ../../source/install.rst:159 84b727dd29ed49cca5b570c50c478eb4
+msgid ""
+"``undefined reference`` to a ``xpert_rule_*`` or ``xpert_washing_*`` "
+"entry point"
+msgstr "对某个 ``xpert_rule_*`` 或 ``xpert_washing_*`` 入口报 ``undefined reference``"
+
+#: ../../source/install.rst:161 0539294ff3e249a19b1746fb1be0b661
+msgid ""
+"the C ABI's translation unit lives in the C++ component "
+"(``bridge.cpp:403``, ``bridge.cpp:214``), so the C component alone does "
+"not carry it"
+msgstr ""
+"C ABI 的翻译单元住在 C++ 组件里（``bridge.cpp:403``、``bridge.cpp:214``），所以单靠 C "
+"组件并不携带它"
+
+#: ../../source/install.rst:164 6af4745215c14b89a440afd50e11d076
+msgid "link the whole exported target, not one component"
+msgstr "链接整个导出的目标，而不是其中一个组件"
+
+#: ../../source/install.rst:165 6c2b32c8be234c39b5d8b2f4c4488d70
+msgid "``fatal error: etl/span.h: no such file or directory``"
+msgstr ""
+
+#: ../../source/install.rst:166 15ed64708f994a6e92306724f30ff430
+msgid ""
+"the public dependency's include directory did not reach you "
+"(``packaging_gate.py:4``)"
+msgstr "公开依赖的 include 目录没有到达你这里（``packaging_gate.py:4``）"
+
+#: ../../source/install.rst:168 c547ae94a6b140c1b29ceaa6416e24cd
+msgid ""
+"rebuild the package so the requirement is declared with "
+"``transitive_headers`` (``packaging_gate.py:19``); do not paper over it "
+"with an include path of your own"
+msgstr ""
+"重建这个包，让该要求用 ``transitive_headers`` 声明（``packaging_gate.py:19``）；不要用你自己的 "
+"include 路径糊过去"
+
+#: ../../source/install.rst:171 6671f6b3fba744168de518deddac1192
+msgid "undefined ``gcov`` symbols from a Release consumer"
+msgstr "Release 消费方报出未定义的 ``gcov`` 符号"
+
+#: ../../source/install.rst:172 69344cfdf45c490bb8ca7a7b6bb92098
+msgid ""
+"an instrumented library in a build type where nobody asked for "
+"instrumentation (``packaging_gate.py:25``)"
+msgstr "一个插桩过的库，处在一个没人要求插桩的构建类型里（``packaging_gate.py:25``）"
+
+#: ../../source/install.rst:174 c36523aa90fc4c169c588f45215f3678
+msgid ""
+"consume a build produced in the type ``metadata.json`` declares, where "
+"the measurement floors live (``packaging_gate.py:26``)"
+msgstr "消费 ``metadata.json`` 所声明的那种类型下产出的构建，测量下限就在那里（``packaging_gate.py:26``）"
+
+#: ../../source/install.rst:176 b6fdb1d6323146fbb6593ce819a3a170
+msgid "``find_package`` reports the package was not found"
+msgstr "``find_package`` 报告没有找到这个包"
+
+#: ../../source/install.rst:177 2ce685a20fea4043a68a1424a01f2140
+msgid ""
+"the generator folder is not on the prefix path, or the CMake files were "
+"never generated"
+msgstr "generator 文件夹不在前缀路径上，或者 CMake 文件根本没生成"
+
+#: ../../source/install.rst:179 330cddea68f64f629ede47db17cfe3df
+msgid ""
+"run the install step with ``CMakeDeps`` and ``CMakeToolchain`` before "
+"configuring, and check that the folder they wrote is the one CMake reads"
+msgstr ""
+"在 configure 之前先用 ``CMakeDeps`` 与 ``CMakeToolchain`` 跑安装那一步，并检查它们写出的文件夹就是 "
+"CMake 去读的那个"
+
+#: ../../source/install.rst:183 f59c270acb964b738696cc06c2a01027
+msgid "Evidence"
+msgstr "证据"
+
+#: ../../source/install.rst:185 da9d055507c442f5853b37140b42281e
+msgid ""
+"No claim id in the ledger covers packaging, the three routes, or the "
+"failures above. The load-bearing sentences are read from ``xpert_api.h``,"
+" ``xpert_types.h``, ``version.c``, ``bridge.cpp`` and "
+"``packaging_gate.py``. Two claims do touch what the linked library then "
+"does — ``f2-rule-decidable-from-c`` and ``interface-split-is-declared`` —"
+" and neither is about installation."
+msgstr ""
+"账本里没有任何 claim id 覆盖打包、那三条路线，或上面那些失败。支撑本页的句子是从 "
+"``xpert_api.h``、``xpert_types.h``、``version.c``、``bridge.cpp`` 与 "
+"``packaging_gate.py`` 读出来的。有两条 claim 确实涉及链接之后的库做什么——``f2-rule-decidable-"
+"from-c`` 与 ``interface-split-is-declared`` ——而两条都不是关于安装的。"
+
+#: ../../source/install.rst:191 caafd07b9a6549498a30aac22f131851
+msgid ""
+"This page does not claim that any route is exercised end to end in "
+"continuous integration. The behavioural proof is a consumer that compiles"
+" and links, and ``packaging.json`` records it as a local step, not a CI "
+"one (``packaging_gate.py:33``). What this page claims is narrower: which "
+"target to link, why a C program needs the C++ driver, and where each "
+"version number is declared."
+msgstr ""
+"本页不声明任何一条路线在持续集成里被端到端跑过。行为上的证明是一个能编译、能链接的消费方，而 ``packaging.json`` "
+"把它记作本地步骤，不是 CI 步骤（``packaging_gate.py:33``）。本页声明的东西更窄：该链接哪个目标、为什么一个 C "
+"程序需要 C++ 驱动，以及每个版本号在哪里声明。"
+

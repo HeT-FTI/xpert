@@ -1,0 +1,39 @@
+{
+  "_comment": [
+    "The English manual is built from these headers, and a doc block with no `[en]`/`[zh]` marker",
+    "reaches both builds unchanged: `docs/build.py` assigns a paragraph by its marker, so untagged",
+    "prose is invisible to the language filter. `include/xpert/api/` is clean (L1) because its briefs",
+    "render on the manual's Examples page; everything else is carried here with a count per file (L2).",
+    "",
+    "`carried` is a pin, in both directions: a file that grows another untagged block is red, and a",
+    "file that becomes clean is red until its entry is deleted. That is bounds.json's B1 idiom -- a",
+    "number loosened without editing the declaration is exactly the quiet drift this file exists to",
+    "stop. Progress was the sum going down; it started at 237 blocks in 38 files on 2026-12-10 and",
+    "reached zero on 2026-12-11, so `carried` is empty and L3 now refuses any file that would make it",
+    "non-empty again. L4 covers the other half: a plain comment cannot carry a marker at all, so it",
+    "reaches the English manual in whatever language it was written in, and it must be English."
+  ],
+  "schema": 1,
+  "clean_roots": [
+    "include/xpert/api/"
+  ],
+  "scan": {
+    "roots": [
+      "include",
+      "src",
+      "docs/doxygen/dox",
+      "docs/sphinx/examples"
+    ],
+    "suffixes": [
+      "h",
+      "c",
+      "hpp",
+      "cpp",
+      "dox",
+      "cxx"
+    ]
+  },
+  "why": "These headers are written Chinese-first, so every doc block carries a brief a reader of the English manual cannot read. They are not the surface an example page renders, and translating 237 blocks is its own review: doing it inside a change about something else is how a diff stops being reviewable. The count is pinned so the number can only go down on purpose.",
+  "exit": "empty, and it stays empty: L3 makes an untagged block in a file this ledger does not name a failure, so a header cannot rejoin the debt without someone adding an entry and its reason. L4 holds the plain comments at zero for the same reason, and a string literal is not counted, because a domain's answer vocabulary is data rather than prose",
+  "carried": {}
+}

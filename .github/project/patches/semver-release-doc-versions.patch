@@ -1,0 +1,32 @@
+diff --git a/.github/workflows/semver-release.yml b/.github/workflows/semver-release.yml
+index 601d3ba..a4c4266 100644
+--- a/.github/workflows/semver-release.yml
++++ b/.github/workflows/semver-release.yml
+@@ -76,7 +76,11 @@ jobs:
+ 
+       - name: Verify metadata.json format preserved
+         run: |
+-          # the release may change ONLY version, plus scaffold for the upstream template
++          # the release may change ONLY version, plus scaffold for the upstream template, plus
++          # doc_versions: this project's prepareCmd (release_sync.py) moves the version labels
++          # the tree answers to in the same commit, because version_gate V1 requires the highest
++          # of them to be the version. A verify step that allowed only version/scaffold reddened
++          # the job *after* semantic-release had already tagged and published the release.
+           python3 - <<'PY'
+           import json, difflib, sys
+           pre = open('/tmp/metadata.pre.json', encoding='utf-8').read()
+@@ -91,10 +95,11 @@ jobs:
+               l for l in difflib.unified_diff(pre.splitlines(), post.splitlines(), lineterm='')
+               if (l.startswith('+') or l.startswith('-')) and not l.startswith(('+++', '---'))
+           ]
+-          allowed = changed in ({"version"}, {"version", "scaffold"})
+-          ok = allowed and len(diff) in (2, 4) and all(('"version"' in l or '"scaffold"' in l) for l in diff)
++          fields = ('"version"', '"scaffold"', '"doc_versions"')
++          allowed = 'version' in changed and changed <= {"version", "scaffold", "doc_versions"}
++          ok = allowed and len(diff) == 2 * len(changed) and all(any(f in l for f in fields) for l in diff)
+           if not ok:
+-              print('::error::metadata.json drifted beyond version/scaffold during release')
++              print('::error::metadata.json drifted beyond version/scaffold/doc_versions during release')
+               print('\n'.join(diff))
+               sys.exit(1)
+           print(f'metadata.json format preserved; changed fields: {sorted(changed)}')

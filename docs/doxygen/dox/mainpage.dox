@@ -1,24 +1,33 @@
 /*!
- * @mainpage Introduction
+ * @mainpage xpert
  *
- * Welcome to API documentation of this project!
+ * @section intro [en] Introduction
+ *     xpert is a general expert-system framework: a deterministic rule engine, a
+ *     Bayesian adaptive engine, and two separate interfaces -- neither engine wraps the other.
+ * @section intro [zh] 简介
+ *     xpert（通用专家系统框架）：规则引擎 + 贝叶斯自适应引擎，两条接口彼此独立，不是同一个。
  *
- * @section intro_sec [en] demonstration
- *     This is simple demo main page
- * @section intro_sec [zh] 演示
- *     这是一个简单的演示主页
+ * @section methods [en] Two methods
+ *     - Rule engine: compile-time templates, nothing allocated on the decision path (MCU).
+ *     - Bayesian engine: free functions over a header-only schema, bounded heap (load_model once).
+ * @section methods [zh] 两种方法
+ *     - 规则引擎：编译期模板，决策路径上不分配（MCU）。
+ *     - 贝叶斯引擎：header-only 的 schema 加自由函数，堆有界（load_model 一次性分配）。
  *
- * @section features_sec features
- *     - cross-platform
- *     - modularization
- *     - integratable
- *
- * @section usage_sec usage
- *     include headers in code:
+ * @section usage [en] Usage
  *     @code{.cpp}
- *     #include "mylib.h"
+ *     #include "xpert/examples/washing_machine/rule_pack.hpp"
+ *     @endcode
+ * @section usage [zh] 用法
+ *     @code{.cpp}
+ *     #include "xpert/examples/washing_machine/rule_pack.hpp"
  *     @endcode
  *
- * @author Chen Zhang <chen.zhang_06sept@foxmail.com>
- * @since 1.0
+ * @section examples [en] Examples
+ *     The Examples tab holds one page per call path: the rule engine on the washing machine and on the dryer, the Bayesian engine before and after a piece of feedback, the C surface called from a C program, and the conformance check run on a pack with one deliberate defect. Every page shows its program and that program's recorded output, and the manual's build compares the two on each change, so a page cannot show an output its program does not print.
+ * @section examples [zh] 示例
+ *     示例页按调用路径各有一页：规则引擎在洗衣机与烘干机上、贝叶斯引擎在一次反馈前后、从 C 程序调用 C 表面，以及对一个故意留了一处缺陷的包跑符合性检查。每页都给出程序与该程序记录下来的输出；手册构建时会把两者逐字节比对，所以页面不可能显示一个程序并不打印的输出。
+ *
+ * @author Meng WANG
+ * @since 0.1.0
  */

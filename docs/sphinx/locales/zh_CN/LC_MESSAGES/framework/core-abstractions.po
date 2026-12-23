@@ -1,0 +1,401 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 09:44+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/framework/core-abstractions.rst:2
+#: eb997dbf81b04012a476214b9e0ffe32
+msgid "Core abstractions"
+msgstr "核心抽象"
+
+#: ../../source/framework/core-abstractions.rst:4
+#: bbc7eb84c00144b683699a26087d9cc5
+msgid ""
+"xpert models a closed loop: observe, decide, and optionally adapt from "
+"feedback. A deterministic rule engine can make a decision without "
+"learning; the Bayesian implementation can update a model from feedback. "
+"These are independent implementations. Observations and feedback may come"
+" from people or sensors, subject to the concrete input format supported "
+"by the chosen API."
+msgstr ""
+"xpert "
+"建模一个闭环：观测、决策，以及可选的反馈自适应。确定性规则引擎无需学习即可决策；贝叶斯实现可以根据反馈更新模型。两者是独立实现。观测和反馈可来自人或传感器，具体取决于所选"
+" API 支持的输入格式。"
+
+#: ../../source/framework/core-abstractions.rst:11
+#: 5b797f7237964cdf92a102fad5f39128
+msgid "The five pieces of the loop"
+msgstr "闭环五件套"
+
+#: ../../source/framework/core-abstractions.rst:13
+#: 5e5584e429cb485a885633af77fb28c3
+msgid "Stable core abstractions"
+msgstr "稳定 core 抽象"
+
+#: ../../source/framework/core-abstractions.rst:16
+#: 69597e1242974144976b8e3536b10ea7
+msgid "Abstraction"
+msgstr "抽象"
+
+#: ../../source/framework/core-abstractions.rst:17
+#: f99b232b66e644058d6e71ab5ed7d77c
+msgid "Header"
+msgstr "头文件"
+
+#: ../../source/framework/core-abstractions.rst:18
+#: 5ead7a4b257046d6b7a2b731591d7e8c
+msgid "Responsibility"
+msgstr "职责"
+
+#: ../../source/framework/core-abstractions.rst:19
+#: 40243408aec74b22ad86c89f55d69e1a
+msgid "``Modal<T>``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:20
+#: fa950959b15a4d9c94a71844892c7363
+msgid "``core/modality.hpp``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:21
+#: d194c108fae942b885629241266d44a9
+msgid "A three-state modal value: ``Observed`` / ``Unknown`` / ``NotApplicable``."
+msgstr "三态模态值：``Observed`` / ``Unknown`` / ``NotApplicable``。"
+
+#: ../../source/framework/core-abstractions.rst:22
+#: 0901319ace4941b2a45492272b3f934d
+msgid "``Observation``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:23
+#: 705f38f1ae4340e4a53ff5a7fa537e32
+msgid "``core/observation.hpp``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:24
+#: d34e9c9c862942a481736a147fbe45c7
+msgid "The domain input vocabulary (``etl::vector``, fixed capacity, zero heap)."
+msgstr "域级输入词表（``etl::vector``，固定容量、零堆）。"
+
+#: ../../source/framework/core-abstractions.rst:25
+#: f9e4254915d248bda2676cbd9e4f3b52
+msgid "``Decision``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:26
+#: b954648210a74de99bbb88993d53629d
+msgid "``core/decision.hpp``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:27
+#: a098eeb58753418297e387f26de92729
+msgid ""
+"A partial assignment over the output vocabulary, with ``origin`` + "
+"``certainty``."
+msgstr "输出词表上的偏赋值，带 ``origin`` + ``certainty``。"
+
+#: ../../source/framework/core-abstractions.rst:28
+#: 355d78e281254de8a64dc0441aaf6cbd
+msgid "``Feedback``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:29
+#: 3e9d12d5c0104bc3b664bd6d92a57e1b
+msgid "``core/feedback.hpp``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:30
+#: 2644eb046c2946548d2da6231bc190f3
+msgid "The evidence contract (``HumanSelection`` / ``SensorReading``)."
+msgstr "证据契约（``HumanSelection`` / ``SensorReading``）。"
+
+#: ../../source/framework/core-abstractions.rst:31
+#: 546a3522d9254f1b98130568714c851e
+msgid "``ExpertSystem``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:32
+#: 59f9492a0057431c93f78485e77cba48
+msgid "``core/system.hpp``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:33
+#: 601bbedc73964a139178d592d79eaf3d
+msgid "The single interface (decide/adapt/export/import/manifest)."
+msgstr "单一接口（decide/adapt/export/import/manifest）。"
+
+#: ../../source/framework/core-abstractions.rst:36
+#: f4d8d2882c4348e2afbc72c3d0cabcc2
+msgid "Modal values ``Modal<T>``"
+msgstr "模态值 ``Modal<T>``"
+
+#: ../../source/framework/core-abstractions.rst:38
+#: c9cd18cf679d4177916ad007a5082269
+msgid "Human input and sensor readings are both normalised into ``Modal<T>``:"
+msgstr "人类输入与传感器读数都归一化到 ``Modal<T>``："
+
+#: ../../source/framework/core-abstractions.rst:40
+#: 32fc7ea65487467a98cdc0582a743c49
+msgid "``observed(v)`` — observed, carrying a value."
+msgstr "``observed(v)`` —— 已观测，携带值。"
+
+#: ../../source/framework/core-abstractions.rst:41
+#: 6d33cbcff7eb40498cbcb29621a03605
+msgid "``unknown()`` — unknown; drives the conservative branch."
+msgstr "``unknown()`` —— 未知；驱动保守分支。"
+
+#: ../../source/framework/core-abstractions.rst:42
+#: eb1db4ad2d8f4cb89c3b8da233f9cf4c
+msgid ""
+"``not_applicable()`` — not applicable; distinct from ``Unknown``. A "
+"drying temperature, for example, does not apply to an air-wash cycle."
+msgstr "``not_applicable()`` —— 不适用；与 ``Unknown`` 相区分。例如，烘干温度对空气洗循环就不适用。"
+
+#: ../../source/framework/core-abstractions.rst:45
+#: 68024500851444fca1f3c57f4ab3650b
+msgid ""
+"The three states are the root of conservative decision-making: "
+"``Unknown`` falls back conservatively, while ``NotApplicable`` abstains "
+"from the field."
+msgstr "这三种状态是保守决策的根基：``Unknown`` 保守回退，而 ``NotApplicable`` 对该字段弃权。"
+
+#: ../../source/framework/core-abstractions.rst:49
+#: cbef638c841243ea8bf2c0e2a72bea84
+msgid "Observation"
+msgstr "观测"
+
+#: ../../source/framework/core-abstractions.rst:51
+#: ea729f90522d4df2b58bc27d251e21b9
+msgid ""
+"An ``Observation`` stores fields supplied by the caller; it does not "
+"automatically populate an entire domain vocabulary. Fields map a name to "
+"a ``Modal<Value>``, with a fixed capacity of ``kMaxObservationFields = "
+"64``."
+msgstr ""
+"``Observation`` 存储调用方提供的字段，不会自动填充整个领域词表。字段将名称映射到 ``Modal<Value>``，固定容量为 "
+"``kMaxObservationFields = 64``。"
+
+#: ../../source/framework/core-abstractions.rst:56
+#: 4e10ecf57a0647bca4017bb149e12619
+msgid "Decision and its two orthogonal dimensions"
+msgstr "决策及其两个正交维度"
+
+#: ../../source/framework/core-abstractions.rst:58
+#: 8f596fdd296b467baeda7bc1802a6e72
+msgid ""
+"A ``Decision`` is a **partial assignment** over the output vocabulary — "
+"one ``FieldValue`` per field, with two orthogonal dimensions:"
+msgstr "``Decision`` 是输出词表上的 **偏赋值**——每个字段一个 ``FieldValue``，带两个正交维度："
+
+#: ../../source/framework/core-abstractions.rst:61
+#: 61d5d82f8bd74ff687ae491fe227c29c
+msgid ""
+"``origin`` — where the value came from: ``Supported`` (computed by this "
+"engine) / ``Prior`` (domain default) / ``Unsupported`` (outside this "
+"engine's semantic space)."
+msgstr ""
+"``origin`` —— 值从何而来：``Supported`` （本引擎算出）/ ``Prior`` （域默认）/ "
+"``Unsupported`` （在本引擎语义空间之外）。"
+
+#: ../../source/framework/core-abstractions.rst:64
+#: b8a664057a76442294584e9d51936ad2
+msgid ""
+"``certainty`` — how trustworthy it is: ``Deterministic`` / ``Confident`` "
+"/ ``Fallback`` / ``Abstain``."
+msgstr ""
+"``certainty`` —— 值有多可信：``Deterministic`` / ``Confident`` / ``Fallback`` /"
+" ``Abstain``。"
+
+#: ../../source/framework/core-abstractions.rst:67
+#: f5c15b2bd27c4cdf82c5c2468bfcdc89
+msgid ""
+"The two dimensions are orthogonal: a ``Supported`` value may still be "
+"``Fallback`` when the evidence is thin."
+msgstr "两个维度正交：一个 ``Supported`` 值在证据薄弱时仍可能为 ``Fallback``。"
+
+#: ../../source/framework/core-abstractions.rst:71
+#: ca0fd64faa91472d865c00b04bd75444
+msgid "Feedback"
+msgstr "反馈"
+
+#: ../../source/framework/core-abstractions.rst:73
+#: 2c8ee19b0b594d9993ae04e35ed5af68
+msgid ""
+"Feedback is triggered **explicitly** by the host via ``adapt(feedback)``;"
+" the engine never guesses. The evidence shape is open:"
+msgstr "反馈由宿主经 ``adapt(feedback)`` **显式** 触发；引擎从不猜测。证据形态开放："
+
+#: ../../source/framework/core-abstractions.rst:76
+#: 76eed14c011247f997c87600878894b4
+msgid ""
+"``HumanSelection`` — a user-chosen value (``user_value`` / "
+"``recommended_value`` / ``was_modified``)."
+msgstr ""
+"``HumanSelection`` —— 用户选值（``user_value`` / ``recommended_value`` / "
+"``was_modified``）。"
+
+#: ../../source/framework/core-abstractions.rst:78
+#: 0c90fa9090e444bd8aaf9d03d6398597
+msgid ""
+"``SensorReading`` — a sensor reading. The core type identifies the "
+"source; supported update formats depend on the concrete implementation."
+msgstr "``SensorReading`` —— 传感器读数。core 类型标识来源；支持的更新格式取决于具体实现。"
+
+#: ../../source/framework/core-abstractions.rst:81
+#: 54c4597b606243da889347ab71d72303
+msgid ""
+"``was_modified`` records whether a human changed a recommendation. It is "
+"information for a caller or integration policy; it is not itself a "
+"guarantee that every feedback API filters accepted defaults."
+msgstr "``was_modified`` 记录人是否修改了建议。它供调用方或集成策略使用；它本身不保证每个反馈 API 都会过滤对默认值的接受。"
+
+#: ../../source/framework/core-abstractions.rst:86
+#: 036ba4f47e194b329533ad24c98ae2aa
+msgid "The single interface ``ExpertSystem``"
+msgstr "单一接口 ``ExpertSystem``"
+
+#: ../../source/framework/core-abstractions.rst:88
+#: ffa462142b3d4c02a08a1d4d169a917c
+msgid ""
+"The C++ detection trait describes the intended interface for compatible "
+"implementations:"
+msgstr "C++ 检测特征描述兼容实现预期具备的接口："
+
+#: ../../source/framework/core-abstractions.rst:99
+#: 007fd8ba080445c5b4895909b836e3f4
+msgid ""
+"C++17 has no concepts, so the detection idiom (``is_expert_system_v``) "
+"can be used to check that shape. ``RuleEngine`` implements it; the "
+"current Bayesian implementation exposes separate model and inference "
+"functions instead."
+msgstr ""
+"C++17 没有 concept，因此可用检测惯用法（``is_expert_system_v``）检查接口形状。``RuleEngine`` "
+"实现了该接口；当前贝叶斯实现则提供独立的模型和推理函数。"
+
+#: ../../source/framework/core-abstractions.rst:103
+#: 6af35b24689c471e9707fdcc7e1f3943
+msgid ""
+"``decide`` returns ``Expected<Decision>`` because a decision can fail, "
+"and the two kinds of \"no answer\" must stay distinguishable:"
+msgstr "``decide`` 返回 ``Expected<Decision>``，因为一次决策可以失败，而两种「没有答案」必须保持可区分："
+
+#: ../../source/framework/core-abstractions.rst:106
+#: 57d08476c8ab4f39916a5945d312150d
+msgid ""
+"**Transport failure** — the observation cannot be parsed, or the domain's"
+" output does not fit the engine buffer. Nothing was decided; the caller "
+"gets an ``xpert_err_t``. A pack that cannot fit its answer returns the "
+"error instead of truncating, because a short answer and a complete one "
+"look the same to a caller."
+msgstr ""
+"**传输失败** —— 观测无法解析，或该域的输出装不进引擎缓冲区。此时没有做出任何决策，调用方拿到一个 "
+"``xpert_err_t``。装不下答案的包返回错误而不是截断，因为被截短的答案与完整的答案在调用方看来一模一样。"
+
+#: ../../source/framework/core-abstractions.rst:111
+#: 6af79f798d62404b89767f92103f4920
+msgid ""
+"**Domain answer** — ``SuggestSplit``, ``ReloadReweigh`` and the like are "
+"*results*, not errors. They travel inside ``Decision`` with their own "
+"``origin`` and ``certainty``. An empty ``Decision`` is a legitimate "
+"success: it means this domain has nothing to say, which is not the same "
+"as failing."
+msgstr ""
+"**域答案** —— ``SuggestSplit``、``ReloadReweigh`` 之类的返回值是 *结果*，不是错误。它们带着各自的 "
+"``origin`` 与 ``certainty`` 装在 ``Decision`` 里。空的 ``Decision`` "
+"是一次正当的成功：它表示这个域无话可说，这与失败不是一回事。"
+
+#: ../../source/framework/core-abstractions.rst:117
+#: b5033766a22641a798a52d572a96d646
+msgid "Error channel and state snapshot"
+msgstr "错误通道与状态快照"
+
+#: ../../source/framework/core-abstractions.rst:119
+#: 10d57b621d2b4728bf79ae482b9d0822
+msgid ""
+"**No C++ exceptions.** Fallible core functions return ``etl::expected<T, "
+"xpert_err_t>``; infallible functions return a bare value and are "
+"``noexcept``. The five error-code families are documented in "
+":doc:`../reference/api`."
+msgstr ""
+"**禁用 C++ 异常。** 可失败的 core 函数返回 ``etl::expected<T, "
+"xpert_err_t>``；不可失败函数返回裸值并标记 ``noexcept``。五个错误码族见 "
+":doc:`../reference/api`。"
+
+#: ../../source/framework/core-abstractions.rst:123
+#: 4f7dee4cf14749ca954f1e89657300d6
+msgid ""
+"``StateBlob`` — the serialisation artefact of ``export``/``import``; it "
+"stores data plus ``schema_version``, bumped only on breaking change."
+msgstr ""
+"``StateBlob`` —— ``export``/``import`` 的序列化产物；它存数据加 "
+"``schema_version``，仅在破坏性变更时递增。"
+
+#~ msgid ""
+#~ "xpert's first-class citizen is the "
+#~ "**Bayesian adaptive closed loop** — "
+#~ "observe, decide, receive feedback, update "
+#~ "the posterior. The rule engine is "
+#~ "the behaviourally equivalent degenerate case"
+#~ " of this loop in which the "
+#~ "prior strength tends to infinity; it "
+#~ "is structurally independent, not a "
+#~ "special case of the Bayesian engine. "
+#~ "The form of observation and feedback "
+#~ "is deliberately open: human input and"
+#~ " sensor readings are both valid, and"
+#~ " the framework does not prescribe the"
+#~ " source."
+#~ msgstr ""
+#~ "xpert 的一等公民是 "
+#~ "**贝叶斯自适应闭环**——观测、决策、接收反馈、更新后验。规则引擎是这一闭环在先验强度趋于无穷时的 **行为等价** "
+#~ "退化情形；它在结构上独立，而非贝叶斯引擎的特例。观测与反馈的形态刻意保持开放：人类输入与传感器读数都是有效的，框架不规定其来源。"
+
+#~ msgid ""
+#~ "``SensorReading`` — a sensor reading "
+#~ "with uncertainty, updated through the "
+#~ "likelihood family."
+#~ msgstr "``SensorReading`` —— 带不确定性的传感器读数，依似然族更新。"
+
+#~ msgid ""
+#~ "``was_modified`` is the observable hook "
+#~ "against confirmation bias: only an "
+#~ "active correction counts as evidence, "
+#~ "never the acceptance of a default."
+#~ msgstr "``was_modified`` 是对抗确认偏置的可观测钩子：只有主动纠正才算证据，接受默认永远不算。"
+
+#~ msgid ""
+#~ "Both engines implement the same "
+#~ "interface, so callers never distinguish "
+#~ "them internally:"
+#~ msgstr "两个引擎实现同一接口，因此调用方在内部从不区分它们："
+
+#~ msgid ""
+#~ "C++17 has no concepts, so the "
+#~ "interface contract is expressed with the"
+#~ " detection idiom (``is_expert_system_v``); a "
+#~ "missing member fails the build with "
+#~ "a ``static_assert``."
+#~ msgstr ""
+#~ "C++17 没有 "
+#~ "concept，因此接口契约用检测惯用法（``is_expert_system_v``）表达；缺少成员会以 "
+#~ "``static_assert`` 让构建失败。"
+
+#~ msgid "Core abstractions: the observe → decide → feedback-adapt loop"
+#~ msgstr "核心抽象：观测 → 决策 → 反馈自适应闭环"
+

@@ -65,6 +65,6 @@
     "docs": true,
     "security_scan": true,
     "cross_compile": true,
-    "on_board": false
+    "on_board": true
   }
 }

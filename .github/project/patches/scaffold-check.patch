@@ -1,0 +1,127 @@
+diff --git a/.github/workflows/ci-orchestrator.yml b/.github/workflows/ci-orchestrator.yml
+index b785da1..2389cfe 100644
+--- a/.github/workflows/ci-orchestrator.yml
++++ b/.github/workflows/ci-orchestrator.yml
+@@ -34,7 +34,7 @@ jobs:
+         uses: actions/checkout@v7
+ 
+       - name: Compare scaffold files with the pinned release
+-        run: python3 .github/misc/scaffold_check.py
++        run: python3 .github/project/scaffold_gate.py
+ 
+   # Step 1: Call the metadata controller to analyze metadata.json
+   controller:
+@@ -213,8 +213,44 @@ jobs:
+     permissions:
+       contents: read
+     steps:
++      # fetch-depth: 0 because `claim_gate` C5 asks whether the commit a claim was established
++      # at is an ancestor of HEAD, and a depth-1 clone cannot answer that. The first real run
++      # reported "commit 'a64f14e' does not exist" for all fourteen claims -- a false statement
++      # about a commit that exists, caused by the checkout rather than by the data (I30). The
++      # gate now says "not checked, N of M" when the clone is shallow, but the honest end
++      # state is for the job to hand it the history it asks about.
+       - name: Checkout code
+         uses: actions/checkout@v7
++        with:
++          fetch-depth: 0
++
++      # Two gates compile the manual's example programs and diff each against its recorded
++      # transcript: `docsexamples_gate.py` X7 (23 programs) and `doxexamples_gate.py` D3 (6).
++      # Both abstain per file when the ETL headers are absent, and this job installed nothing,
++      # so every run reported the whole set unchecked while the job stayed green -- a green
++      # that read as "the pages' programs compile" when nothing had compiled them (I57). ETL
++      # is header-only: this downloads 7.8 MB and compiles nothing, and both gates find it in
++      # the Conan cache with no environment variable. The reference comes from
++      # `conandata.yml` rather than a second literal, so a dependency bump moves one line.
++      # Cost measured before adding it: ~6 s cold for the install, 96 s for X7, 23 s for D3 --
++      # inside this job's slot, and the pipeline's critical path stays MegaLinter at 215 s.
++      - name: Install the pinned ETL headers
++        run: |
++          pip install --only-binary :all: conan==2.31.2
++          conan profile detect --force
++          ETL_REF=$(grep -oE '"etl/[0-9][0-9.]*"' conandata.yml | head -1 | tr -d '"')
++          if [ -z "$ETL_REF" ]; then
++            echo "::error::conandata.yml declares no etl requirement, so the examples gates cannot be given headers"
++            exit 1
++          fi
++          conan install --requires="$ETL_REF" --build=never -of "$RUNNER_TEMP/etl"
++          # Assert the same path the gates search (`$HOME/.conan2/p/etl*/p/include`), not merely
++          # that conan exited 0: an install into a different home would leave both gates
++          # abstaining and this job green for the reason it exists to remove.
++          if ! find "$HOME/.conan2/p" -path '*/include/etl/limits.h' | grep -q .; then
++            echo "::error::$ETL_REF did not land in the cache; the examples gates would abstain and this job would be green without compiling the pages' programs"
++            exit 1
++          fi
+ 
+       - name: Run project-owned gates
+         run: |
+@@ -266,6 +302,68 @@ jobs:
+     uses: ./.github/workflows/semver-release.yml
+     secrets: inherit
+ 
++  # Plan T-67: a release has to ship its evidence, not just a tag. This job is appended here
++  # rather than to semver-release.yml because the orchestrator is already a declared fork
++  # (`scaffold.json` tolerated entry) and one file, one patch keeps the fork reproducible:
++  # `.releaserc.json` is template surface too, and forking it would have meant a ninth budget
++  # slot for what is one extra job.
++  #
++  # It is deliberately not part of `release`'s `needs`: a bundle failure must not be able to
++  # turn a correct release into a red one. It runs after, and if it fails the release stands
++  # and the failure is visible.
++  release-evidence:
++    name: Release evidence
++    needs: [controller, release]
++    if: |
++      always() &&
++      github.event_name == 'push' &&
++      needs.release.result == 'success'
++    runs-on: ubuntu-latest
++    permissions:
++      contents: write
++    steps:
++      - name: Checkout code
++        uses: actions/checkout@v7
++        with:
++          fetch-depth: 0
++
++      # The coverage summary lives in the tests job's artifact; without it the bundle says so
++      # in EVIDENCE.md instead of quoting a number from somewhere else.
++      - name: Fetch the coverage report
++        continue-on-error: true
++        uses: actions/download-artifact@v8
++        with:
++          name: Coverage-report
++          path: coverage
++
++      - name: Build the evidence bundle
++        env:
++          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
++        run: |
++          set -euo pipefail
++          # The tag, not metadata.json: semantic-release pushed the version bump in a commit
++          # this checkout does not carry, so the file still states the previous version and the
++          # bundle is named after it while the attach step looks for the tag's number. Measured
++          # on 2026-12-23 the two disagreed by one bump, and `test -f` would have failed after a
++          # release that had already succeeded.
++          tag="$(gh release view --json tagName --jq .tagName)"
++          test -n "${tag}"
++          python3 .github/project/release_evidence.py --out dist --coverage coverage --version "${tag#v}"
++
++      - name: Attach it to the release
++        env:
++          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
++        run: |
++          set -euo pipefail
++          # The tag, not metadata.json: semantic-release pushed the version bump in a new
++          # commit, so this checkout still carries the previous version.
++          tag="$(gh release view --json tagName --jq .tagName)"
++          test -n "${tag}"
++          zip="dist/xpert-${tag#v}-evidence.zip"
++          test -f "${zip}"
++          gh release upload "${tag}" "${zip}" --clobber
++          echo "::notice::attached ${zip} to ${tag}"
++
+   docs:
+     name: Documentation
+     needs: controller

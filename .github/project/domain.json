@@ -1,0 +1,50 @@
+{
+  "_comment": [
+    "There is one place that enumerates domain packs: `source`. Everything else that",
+    "states how many domains exist is derived from it -- a hand-written second list is the",
+    "I12 accident, and it is still live: compliance/packs.rst told readers the F2 skeleton",
+    "row covered 'the other 9 domains' while domain_list.hpp registered three packs.",
+    "`mirror` is the generated per-pack YAML that `docs/compliance.py` writes from each",
+    "pack's manifest(). U1 checks the source lists exist and are non-empty, U2 checks the",
+    "mirror holds exactly one file per registered pack (the direction provenance cannot",
+    "see: adding a pack type without re-running the generator is invisible to D3, because",
+    "domain_list.hpp is not a pinned source), and U3 fills each surface's sentence from the",
+    "counts and refuses the file that no longer says it.",
+    "`planned` is a declared target, not a fact: the plan that sets it lives under",
+    "workspace/, which git ignores, so a clean clone cannot derive it. It is written down",
+    "here with its reason so the number in README is checked against something."
+  ],
+  "schema": 1,
+  "source": "include/xpert/pack/domain_list.hpp",
+  "lists": {
+    "rule": "RulePackList",
+    "bayes": "BayesPackList"
+  },
+  "engine_suffixes": [
+    "_rule",
+    "_bayes"
+  ],
+  "engine_suffixes_why": "A domain is one problem, and a pack is one engine solving it: `dryer` is one delivered domain carrying a rule pack and a Bayesian pack. PackManifest.id is the pack address (it is what `xpert_pack_manifest_json` takes), so it must be unique, and the domain is derived by stripping the engine suffix. The convention is declared here rather than assumed in code because it is now load-bearing: `docs/dump_manifest.cpp` used to append these suffixes to make duplicate ids work, which is how the Bayes pack became unreachable through the C ABI (I28).",
+  "mirror": "docs/sphinx/source/_data/compliance/packs",
+  "planned": 0,
+  "planned_why": "plan section 7.2 targets nine F2 domains beyond the flagship and all nine are delivered (dryer, dishwasher, refrigerator, air conditioner, water heater, irrigation, EV charging, maintenance, work-item triage), so the count is a fact rather than a target and the two count sentences in README state zero remaining",
+  "surfaces": [
+    {
+      "path": "README.md",
+      "why": "the front page states both counts in one bullet; collapsing 'delivered 2 + planned 9' into '9' is how the drift read before it was fixed",
+      "must_contain": [
+        "{domains} domain packs are delivered",
+        "{planned} uncalibrated domains beyond these are planned",
+        "so this is a fact rather than a plan"
+      ]
+    },
+    {
+      "path": "docs/sphinx/source/compliance/packs.rst",
+      "why": "the fidelity table names which packs sit at each level; the F2 row said 'the other 9 domains (dual engine)', which no manifest supports",
+      "must_contain": [
+        "{frozen} (rule engine)",
+        "{skeleton} (rule + Bayesian schema)"
+      ]
+    }
+  ]
+}

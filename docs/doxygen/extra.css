@@ -1,0 +1,17 @@
+/* The logo already carries the name: shrink it and drop the duplicate project-name text. */
+#projectlogo img {
+    height: 88px;
+    width: auto;
+    padding: 4px 8px;
+}
+
+#projectname {
+    display: none;
+}
+
+/* Template specialisations (e.g. IsExpertSystem< Pack, std::void_t< ... > >) are one nowrap
+   entry thousands of pixels wide; every row shares that column, so the description column was
+   pushed off-screen and each row grew tall. Let entries wrap. */
+.directory td.entry {
+    white-space: normal;
+}

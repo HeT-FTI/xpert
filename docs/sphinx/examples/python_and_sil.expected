@@ -1,4 +1,4 @@
-abi_version()=100  version_string()=0.1.0  err_str(31)=feedback out of range
+abi_version()=100  version_string()=0.1.1  err_str(31)=feedback out of range
 bayes_uniform_model("triage_bayes") -> ok, 1230 bytes
 
 tick 1  empty

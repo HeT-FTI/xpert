@@ -13,7 +13,7 @@
 
 uint32_t xpert_abi_version(void) { return XPERT_ABI_VERSION; }
 
-const char *xpert_version_string(void) { return "0.1.0"; }
+const char *xpert_version_string(void) { return "0.1.1"; }
 
 const char *xpert_err_str(xpert_err_t err) {
     switch (err) {

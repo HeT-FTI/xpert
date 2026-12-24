@@ -63,7 +63,7 @@ From ``consumer`` generate the dependency files and build:
 
 .. code-block:: sh
 
-   conan install --requires=xpert/0.1.0 --output-folder=build \
+   conan install --requires=xpert/0.1.1 --output-folder=build \
      -s build_type=Release -g CMakeDeps -g CMakeToolchain --build=missing
    cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=build/conan_toolchain.cmake \
      -DCMAKE_BUILD_TYPE=Release

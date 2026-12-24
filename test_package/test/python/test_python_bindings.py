@@ -31,7 +31,7 @@ def test_abi_version():
 
 
 def test_version_string():
-    assert xpert_python.version_string() == "0.1.0"
+    assert xpert_python.version_string() == "0.1.1"
 
 
 def test_err_str():

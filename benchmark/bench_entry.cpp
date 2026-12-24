@@ -5,7 +5,9 @@
  */
 #include "core/het_bench_core.h"
 
+#include <cstddef>
 #include <cstdint>
+#include <new>
 
 #include "xpert/examples/dishwasher.hpp"
 #include "xpert/examples/dryer.hpp"
@@ -32,8 +34,10 @@ using namespace xpert::examples::washing_machine;
 namespace {
 
 constexpr const char* kModuleName = "xpert";
-WashRequest g_one{};
-WashRequest g_eight{};
+// Raw storage, filled by bench_prepare_input(): WashRequest's non-zero member defaults would otherwise put both
+// fixtures in .data, so each takes sizeof(WashRequest) of flash for a value that is overwritten before use.
+alignas(WashRequest) unsigned char g_one_storage[sizeof(WashRequest)];
+alignas(WashRequest) unsigned char g_eight_storage[sizeof(WashRequest)];
 DerivedGarment g_derived[8]{};
 volatile std::int32_t g_result = 0;
 
@@ -225,10 +229,10 @@ void prepare_bayes() {
 } // namespace
 
 static void bench_prepare_input() {
-    g_one = make_request(1);
-    g_eight = make_request(8);
-    for (std::uint8_t i = 0; i < g_eight.item_count; ++i) {
-        g_derived[i] = WashingRulePack::derive(g_eight.items[i]);
+    new (g_one_storage) WashRequest(make_request(1));
+    const auto& eight = *new (g_eight_storage) WashRequest(make_request(8));
+    for (std::uint8_t i = 0; i < eight.item_count; ++i) {
+        g_derived[i] = WashingRulePack::derive(eight.items[i]);
     }
     prepare_rule(g_dryer, "high");
     prepare_rule(g_dishwasher, "eco50");
@@ -311,10 +315,10 @@ static int bench_state_export(const void*) {
 #endif
 
 static const Case bench_table[] = {
-    BENCHMARK_CASE_IMPLEMENTATION("rule_pipeline_1", &g_one, bench_rule_pipeline, BENCH_INITIAL_REPEAT),
-    BENCHMARK_CASE_IMPLEMENTATION("rule_pipeline_8", &g_eight, bench_rule_pipeline, BENCH_INITIAL_REPEAT),
-    BENCHMARK_CASE_IMPLEMENTATION("rule_derive_only", &g_eight.items[0], bench_rule_derive, BENCH_INITIAL_REPEAT),
-    BENCHMARK_CASE_IMPLEMENTATION("rule_route_only", &g_eight, bench_rule_route, BENCH_INITIAL_REPEAT),
+    BENCHMARK_CASE_IMPLEMENTATION("rule_pipeline_1", g_one_storage, bench_rule_pipeline, BENCH_INITIAL_REPEAT),
+    BENCHMARK_CASE_IMPLEMENTATION("rule_pipeline_8", g_eight_storage, bench_rule_pipeline, BENCH_INITIAL_REPEAT),
+    BENCHMARK_CASE_IMPLEMENTATION("rule_derive_only", g_eight_storage + offsetof(WashRequest, items), bench_rule_derive, BENCH_INITIAL_REPEAT),
+    BENCHMARK_CASE_IMPLEMENTATION("rule_route_only", g_eight_storage, bench_rule_route, BENCH_INITIAL_REPEAT),
     BENCHMARK_CASE_IMPLEMENTATION("dryer_rule", &g_dryer, bench_domain_rule<dryer::DryerRulePack>,
                                   BENCH_INITIAL_REPEAT),
     BENCHMARK_CASE_IMPLEMENTATION("dishwasher_rule", &g_dishwasher, bench_domain_rule<dishwasher::DishwasherRulePack>,

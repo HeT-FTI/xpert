@@ -9,8 +9,9 @@
     "This file owns the complement: the surface the template gate cannot see.",
     "`debt` is the honest half of it -- a leak we know about, with the condition that",
     "clears it. A debt entry whose text is gone is stale and must be deleted (N2).",
-    "D1 (the upstream home directory in hetai-package-matrix.yml) was cleared on",
-    "2026-12-03 by reading vars.HETAI_PLAN_ROOT; the entry is deleted, not edited.",
+    "D1 (the plan root in hetai-package-matrix.yml) was cleared on 2026-12-03 by reading",
+    "vars.HETAI_PLAN_ROOT, and is declared again below: HeT-FTI's board runner keeps its plan",
+    "tree at that path and HeT-FTI/foc hardcodes the same value, so this repository follows it.",
     ".github/project/patches is skipped: a patch records the upstream text it replaces, so it necessarily contains the very leak the patch removes. The exclusion is bounded, not blanket: scaffold_gate S6 refuses a patch file that no tolerated entry names."
   ],
   "schema": 1,
@@ -31,5 +32,13 @@
     "identity": "fcpp_c\\b|fcpp_cpp\\b|fcpp_vec_|fcpp template|fcpp drives|fcpp 模板|^# fcpp ",
     "machine_path": "/home/(zc|fcpp)"
   },
-  "debt": []
+  "debt": [
+    {
+      "id": "D1",
+      "path": ".github/workflows/hetai-package-matrix.yml",
+      "contains": "HETAI_PLAN_ROOT: /home/fcpp/WorkProject/Plan",
+      "why": "the HeT-FTI self-hosted board runner (hetai-runner-01) keeps its plan tree at this path, and no repository variable provides it: with vars.HETAI_PLAN_ROOT unset the on-board prepare job ran `/templates/ci/expand_build_matrix.py` (run 51499152325). HeT-FTI/foc and the instance's own first commit hardcode the same value, so the file stays byte-identical to the template",
+      "exit": "when the template reads the plan root from a variable the organisation defines, or the runner stops using this path"
+    }
+  ]
 }

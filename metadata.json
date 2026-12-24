@@ -53,8 +53,7 @@
       "cortex-a55",
       "cortex-a76",
       "cortex-m3",
-      "cortex-m7",
-      "cortex-m33"
+      "cortex-m7"
     ],
     "toolchain_version": ["11.3.rel1"]
   },

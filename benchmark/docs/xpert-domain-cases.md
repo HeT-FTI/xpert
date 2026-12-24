@@ -30,7 +30,7 @@ Linux 构建包含全部 **28 个用例**（13 个规则、15 个贝叶斯和状
 ## 上板候选
 
 仓库根目录 `metadata.json` 的 `on_board_validation` 预先选择了以下仿真通过的核心；
-`workflow_triggers.on_board` 仍为 `false`，不会因此触发上板：
+上板由提交信息中的 `:fire:` 和 `workflow_triggers.on_board` 共同触发：
 
 | 配置核心 | CI 目标 | 仿真依据 |
 |---|---|---|
@@ -40,7 +40,10 @@ Linux 构建包含全部 **28 个用例**（13 个规则、15 个贝叶斯和状
 | cortex-a76 | OrangePi RK3588 | QEMU 用户态 |
 | cortex-m3 | STM32F205 | Renode STM32F207ZG 替代型号 |
 | cortex-m7 | STM32F767IG | Renode NUCLEO-F767ZI 替代板 |
-| cortex-m33 | STM32U575 | Renode STM32U575 模型 |
+
+真实上板（run 51516917122）中，A7/A53/A55/A76 的 28 个用例全部通过，M3、M7 的 13 个规则用例通过。
+STM32U575（cortex-m33）的规则专用镜像为 9356 字节，超出上板机配置的 8192 字节安全槽，
+未被烧录，因此已移出候选；槽大小不由本项目决定，也不会调整。
 
 QEMU A 核仿真只覆盖 CPU 和 Linux 用户态，不是完整板卡仿真。Cortex-M 使用独立仿真
 启动、堆和链接配置，不等同于 CI 使用的算法模块。M3/M7 的替代型号也不等同于 CI

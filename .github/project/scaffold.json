@@ -118,12 +118,6 @@
       "exit": "when the template's checker subtracts tolerated entries (or metadata.scaffold moves to a release that does), delete this entry and the check it replaces"
     },
     {
-      "path": ".github/workflows/hetai-package-matrix.yml",
-      "patch": ".github/project/patches/plan-root.patch",
-      "why": "the template hardcodes the upstream author's home directory as HETAI_PLAN_ROOT, which is an identity leak and unrunnable anywhere else; the value must come from the vars.HETAI_PLAN_ROOT repository variable",
-      "exit": "when the template itself reads vars.HETAI_PLAN_ROOT"
-    },
-    {
       "path": ".github/misc/.clang-tidy",
       "patch": ".github/project/patches/clang-tidy-checks.patch",
       "why": "the template's `Checks: >` folded scalar swallows its own `# Generic` / `# CPP specific` lines as content, so bugprone-* and cppcoreguidelines-avoid-magic-numbers never ran while the file read as if they did (I22). The comment lines move above the key, where YAML reads them as comments, and the checks that stay off say so with the count and the trigger. The effective check set is unchanged by this edit -- verified by running clang-tidy with both configs over the same headers and comparing diagnostic counts",

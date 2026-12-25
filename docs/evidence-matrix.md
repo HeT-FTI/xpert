@@ -12,8 +12,9 @@ with reality?".
 | **E3 uncertain and boundary** | do unknown / contradictory / over-limit inputs converge to defined behaviour? | modality matrix, boundary values, over-limit rejection, fuzz, posterior convergence / clamp / rollback, confirmation bias observable |
 | **E4 runtime and human** | is it usable in the field? | adoption and override rates, explanation quality, latency, RAM/ROM |
 
-E4 is the level this repository **cannot** answer: no board has run a pack. Every row below
-that would need E4 says so instead of borrowing E2 as a substitute.
+E4 is the level this repository can only partly answer: one board result exists, for the rule engine's
+per-call latency on six boards (CI run 51541863127, commit `c95a3ec`), and nothing else does.
+Every row below that would need more than that says so instead of borrowing E2 as a substitute.
 
 Artifacts are named as paths because `.github/project/audit_gate.py` A7 refuses a matrix row that points at
 a file somebody deleted — a matrix that outlives its evidence is the same defect as the
@@ -28,7 +29,7 @@ stale audit report, one step earlier.
 | Bayesian engine (runtime data-driven, bounded heap) | one allocation in `load_model`, then `std::vector` and `std::map` on **every** inference call — `include/xpert/engine/bayes/model.hpp`, `include/xpert/engine/bayes/infer.hpp` | differential equivalence plus golden samples, 12 attributes value for value — `test_package/test/unit/infer_alignment_test.cpp`, `test_package/resources/kat/bayes_kat/bayes_kat_cases.h` | empty cell → `m0_alpha`; `argmax` ties to the first index; gate + mask + marginalise — `test_package/test/unit/bayes_test.cpp`, `test_package/test/unit/infer_boundary_test.cpp` | not measured: no field deployment |
 | Adaptive update (posterior, prior strength, rollback) | concentrations stay positive; Safety role refused at compile time and at runtime — `include/xpert/engine/rule/thresholds.hpp`, `test_package/test/unit/adaptive_test.cpp` | `prior_strength` formula and `DirectPrior` match the contract — `test_package/test/unit/bayes_update_test.cpp` | no-feedback equivalence, bounded, convergent, rollback, confirmation bias observable — `test_package/test/unit/adaptive_test.cpp` | adoption / override rates: requires users, not measured |
 | C11 ABI (`xpert_*`) | hand-written header, `XPERT_ABI_VERSION`, no C++ types crossing — `include/xpert/api/xpert_api.h`, `test_package/test/unit/interface_contract_test.cpp`; a generic rule entry (`xpert_rule_shape` / `xpert_rule_decide`) so a C consumer can decide with every F2 pack, not only the flagship — `test_package/test/unit/f2_abi_test.cpp` | C++ `<->` C round trip on every exported call — `src/api/bridge.cpp`, `test_package/test/unit/bridge_bayes_test.cpp` | version mismatch and contradictory feedback are refused — `test_package/test/unit/error_test.cpp` | consumer integration: not exercised outside this repository |
-| Bayesian C ABI (`xpert_bayes_*`) | separate prefix, no rule-engine symbol — `include/xpert/api/xpert_api.h` | load / infer / adapt / export / import / free all covered — `test_package/test/unit/bayes_model_test.cpp` | malformed JSON and out-of-range feedback are refused — `test_package/test/unit/json_negative_test.cpp`, `test_package/test/unit/update_error_test.cpp` | not measured |
+| Bayesian C ABI (`xpert_bayes_*`) | separate prefix, no rule-engine symbol — `include/xpert/api/xpert_api.h` | load / infer / adapt / export / import / free all covered — `test_package/test/unit/bridge_bayes_test.cpp` (the C entry points), `test_package/test/unit/bayes_model_test.cpp` (the C++ serialize / load round trip underneath) | malformed JSON and out-of-range feedback are refused — `test_package/test/unit/json_negative_test.cpp`, `test_package/test/unit/update_error_test.cpp` | not measured |
 | Python bindings (pybind11 over the C ABI, not over C++) | binds the C ABI only, so the binding cannot outrun the ABI — `api/python_bindings.cpp` | `import xpert_python` and every ABI verb callable — `test_package/test/python/test_python_bindings.py` | error codes surface as exceptions with the same code — `test_package/test/python/test_python_bindings.py` | not measured |
 | Washing-machine rule pack (F1) | enumerated thresholds, no magic numbers — `include/xpert/examples/washing_machine/rule_pack.hpp` | parity plus rule-base V&V (dead / conflicting / subsumed / unreachable rules) — `workspace/tests/rule_vv.py` | seven invariants, boundary loads, unknown modality — `test_package/test/unit/rule_test.cpp` | not measured |
 | Nine F2 domains (rule engine + conditional Bayesian schema) | one header per domain, each declaring its conditioning dimensions, vocabularies and labels — `include/xpert/pack/domain_list.hpp` | exhaustive decision table and vocabulary reachability — `test_package/test/unit/conformance_test.cpp`; every pack decidable from C by indices — `test_package/test/unit/f2_abi_test.cpp` | unknown input returns the conservative category per domain, and the *empty-cell* fallback is frozen so learning cannot move it — `test_package/test/unit/f2_batch1_test.cpp`, `test_package/test/unit/f2_batch2_test.cpp`, `test_package/test/unit/f2_batch3_test.cpp`, `test_package/test/unit/bayes_update_test.cpp` (the frozen and unfrozen cases share one input, so the frozen assertion cannot pass by the feedback never arriving), `test_package/test/python/test_python_bindings.py` | not measured: every pack is `Unverified` by declaration |
@@ -53,9 +54,15 @@ model can be produced, saved and loaded through the ordinary path). Both are ass
 
 ## What this matrix deliberately does not claim
 
-- **No E4 anywhere.** Latency, RAM, ROM, adoption and override rates need a board and users.
-  `benchmark/results/` is empty; the cross-build proves the target compiles, not that it runs
-  fast enough.
+- **E4 is partial, and only for latency.** CI run 51541863127 (commit `c95a3ec`) ran the rule engine's
+  per-call benchmark on six boards: `baremetal-cortex-m3` and `baremetal-cortex-m7` (flashed and
+  verified, UART protocol completed) and four Linux boards, `linux-myir-3506-A7`,
+  `linux-orangepi-h6-A53`, `linux-orangepi-rk3566-A55` and `linux-orangepi-rk3588-A76`. That report
+  is a CI artifact, not a file in this repository, and `benchmark/results/` does not exist. Still
+  unmeasured: the Bayesian engine on any board (it stays off MCUs until v0.2.0), RAM, ROM, and
+  adoption and override rates, which need a board and users. The E4 column of every row stays
+  `not measured`, because one latency run of the rule path is not an E4 answer for a capability;
+  the cross-build alone proves the target compiles, not that it runs fast enough.
 - **The full parity corpus is not in the repository.** 61,172 / 91,745 are numbers from a
   local sweep against the Python reference whose logs live under `workspace/` (gitignored),
   so a clean clone can prove 5,000 cases and nothing more. The washing page says exactly

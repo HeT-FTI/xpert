@@ -301,8 +301,8 @@ msgstr "每条声明里的角色字符串与 ``learnable`` 标志"
 
 #: ../../source/guides/thresholds-and-safety.rst:85
 #: 6469b3cddbeb45c48df7f2c67845a874
-msgid "no: the conformance pass never reads the list (``conformance.hpp:104``)"
-msgstr "不会：符合性检查从不读这张清单（``conformance.hpp:104``）"
+msgid "no: the conformance pass never reads the list (``conformance.hpp:112``)"
+msgstr "不会：符合性检查从不读这张清单（``conformance.hpp:112``）"
 
 #: ../../source/guides/thresholds-and-safety.rst:88
 #: 1ad6c7f3f80f4d58be7665de7e3fa426
@@ -541,10 +541,10 @@ msgstr "manifest 把 Safety 阈值标成可学习，所有检查仍然全绿"
 msgid ""
 "``ThresholdDecl`` restates the role and the flag as free data "
 "(``manifest.hpp:46``), and the conformance pass never reads the list "
-"(``conformance.hpp:104``)"
+"(``conformance.hpp:112``)"
 msgstr ""
 "``ThresholdDecl`` "
-"把角色与标志重新写成自由数据（``manifest.hpp:46``），而符合性检查从不读这张清单（``conformance.hpp:104``）"
+"把角色与标志重新写成自由数据（``manifest.hpp:46``），而符合性检查从不读这张清单（``conformance.hpp:112``）"
 
 #: ../../source/guides/thresholds-and-safety.rst:190
 #: 93082c47977a496994b392923f8bb97c

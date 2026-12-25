@@ -115,16 +115,22 @@ msgid "**On silicon**"
 msgstr "**在硅片上**"
 
 #: ../../source/evidence/verification.rst:36 f633287e6e494c019b8e2bcb6f78c390
-msgid "nothing"
-msgstr "没有"
+msgid ""
+"the rule benchmark runs on six boards and reports a per-call latency (CI "
+"run 51541863127); that report is a CI artifact, not a file in this "
+"repository"
+msgstr ""
+"规则基准在六块板子上运行并报告单次调用延迟（CI run 51541863127）；"
+"该报告是 CI 制品，不是本仓库里的文件"
 
 #: ../../source/evidence/verification.rst:37 f7f50a5427de4dbbb1630a530a3d00b3
 msgid ""
-"a pack has run on a board; no latency or memory figure exists anywhere in"
-" this repository (``release_evidence.py:192``)"
+"the Bayesian engine on any board, and any memory figure; no latency or "
+"memory figure is committed anywhere in this repository "
+"(``release_evidence.py:193``)"
 msgstr ""
-"某个包真的在板子上跑过；而时延或内存数字在本仓库任何地方都不存在"
-"（``release_evidence.py:192``）"
+"贝叶斯引擎在任何板子上的运行，以及任何内存数字；"
+"时延或内存数字都没有提交在本仓库的任何地方（``release_evidence.py:193``）"
 
 #: ../../source/evidence/verification.rst:40 1669e8c65b2d4c6081bb0f57ea42040b
 msgid ""

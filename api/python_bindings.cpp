@@ -13,7 +13,11 @@ namespace py = pybind11;
 
 namespace {
 
-/** 贝叶斯模型句柄包装（绑定 C ABI）。 */
+/**
+ * @brief [en] A Bayesian model handle wrapped for Python (binds the C ABI).
+ * @brief [zh] 贝叶斯模型句柄包装（绑定 C ABI）。
+ * @since 0.1.0
+ */
 class BayesModel {
   public:
     explicit BayesModel(const std::string& path) {
@@ -88,7 +92,11 @@ class BayesModel {
     xpert_bayes_model_t* handle_ = nullptr;
 };
 
-/** 规则引擎薄封装：Python dict → C 结构体 → C ABI → Python dict。 */
+/**
+ * @brief [en] A thin wrapper over the rule engine: Python dict to C struct to C ABI to Python dict.
+ * @brief [zh] 规则引擎薄封装：Python dict → C 结构体 → C ABI → Python dict。
+ * @since 0.1.0
+ */
 py::dict washing_evaluate(const py::dict& request) {
     const py::list items = request["items"].cast<py::list>();
     if (items.size() > XPERT_WASHING_MAX_ITEMS) {

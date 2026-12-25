@@ -66,7 +66,7 @@
       "enforced_by_exit": "when a board-bench run produces a per-decision figure, the assertion that compares it against this budget lands in the same change",
       "measured": null,
       "evidence": "none",
-      "why_measured_is_null": "board-bench has never produced a per-decision figure on silicon; QEMU numbers describe QEMU, and claim_gate C3 forbids quoting them as measurements"
+      "why_measured_is_null": "board-bench produced per-call rule-pipeline latency on six boards in CI run 51541863127, but that report is a CI artifact and nothing committed here carries or enforces it; QEMU numbers describe QEMU, and claim_gate C3 forbids quoting them as measurements"
     },
     {
       "id": "rule-static-ram",

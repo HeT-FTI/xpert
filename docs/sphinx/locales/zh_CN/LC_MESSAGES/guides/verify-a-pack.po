@@ -152,11 +152,11 @@ msgstr "``xpert/pack/conformance.hpp``"
 #: ../../source/guides/verify-a-pack.rst:64 172a7ea4cbf54f3f8b2b06d081b7fe9b
 msgid ""
 "the two report entry points. ``check_rule_pack`` reads the manifest, then"
-" — only for a ``Skeleton`` pack (``conformance.hpp:171``) — enumerates "
+" — only for a ``Skeleton`` pack (``conformance.hpp:179``) — enumerates "
 "the decision table"
 msgstr ""
 "两个报告入口。``check_rule_pack`` 先读 manifest，然后——仅当包是 ``Skeleton`` "
-"时（``conformance.hpp:171``）——枚举决策表"
+"时（``conformance.hpp:179``）——枚举决策表"
 
 #: ../../source/guides/verify-a-pack.rst:67 f21ded2d0e66413c92569a6ae9c4ce25
 msgid "``xpert/pack/pack.hpp``"

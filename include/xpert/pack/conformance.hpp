@@ -94,11 +94,19 @@ struct ConformanceReport {
 
 namespace detail {
 
-/** How many sources one domain may declare; past this the list stops being a short, reviewed set. */
+/**
+ * @brief [en] How many sources one domain may declare; past this the list stops being a short, reviewed set.
+ * @brief [zh] 一个域最多可以声明多少个来源；超过这个数，来源清单就不再是一份简短、经过评审的集合。
+ * @since 0.1.0
+ */
 inline constexpr std::size_t kMaxSourcesPerDomain = 8;
 
-/** How many input combinations one check may enumerate; past this the declared dimensions
- * describe a larger input space than the domain really has. */
+/**
+ * @brief [en] How many input combinations one check may enumerate; past this the declared dimensions
+ * describe a larger input space than the domain really has.
+ * @brief [zh] 一次检查最多可以枚举多少种输入组合；超过这个数，声明的维度描述的输入空间就比这个域实际拥有的更大。
+ * @since 0.1.0
+ */
 inline constexpr std::size_t kMaxConformanceCases = 4096;
 
 inline void check_manifest_fields(const PackManifest& m, ConformanceReport& r) {

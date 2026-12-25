@@ -356,6 +356,26 @@ msgstr ""
 "个程序的编译与比对，约两分钟，而这个任务本来就比最慢的那个先结束。两道门禁仍然按文件弃权并指出它找过哪里，所以没有 Conan "
 "的机器会报告自己没检查什么，而不是直接失败（``docsexamples_gate.py:51``、``doxexamples_gate.py:281``）；区别在于云端那次运行不再落在这种状态里。"
 
+#: ../../source/development/reproducing.rst:150
+msgid ""
+"A local machine can land in that state another way: a Conan cache that "
+"holds more than one ETL version. ``gates.py tidy`` reads ETL only from "
+"``ETL_INC`` and stops at ``etl/expected.h`` without it, and both "
+"example-program gates refuse to pick between two matching include trees, "
+"because a guess could compile the programs against the wrong headers. "
+"Point ``ETL_INC`` at the version ``conandata.yml`` pins and the same "
+"commands decide:"
+msgstr ""
+"本机还有另一种落入这种状态的方式：Conan 缓存里有不止一个 ETL 版本。``gates.py tidy`` 只从 ``ETL_INC`` 读取 "
+"ETL，没有它就停在 ``etl/expected.h``；两道示例程序门禁在两棵匹配的头文件树之间拒绝择一，因为猜错会让程序针对错误的头文件编译。"
+"把 ``ETL_INC`` 指向 ``conandata.yml`` 钉住的那个版本，同样的命令就能给出结论："
+
+#: ../../source/development/reproducing.rst:162
+msgid ""
+"With it set, a local run compiles every example program and the tidy "
+"gate passes; without it, each gate says how many checks it did not run."
+msgstr "设置之后，本机运行会编译每一个示例程序，tidy 门禁也会通过；不设置时，每道门禁都会说出它有多少项没有运行。"
+
 #: ../../source/development/reproducing.rst:153
 #: a5b0ad1470254f49ae80ebeecb731f0a
 msgid "One machine's full run, 2026-12-09"

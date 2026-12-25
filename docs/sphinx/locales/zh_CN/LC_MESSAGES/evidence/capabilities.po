@@ -330,8 +330,8 @@ msgstr "todo —— 发现结果进了 ``skipped``，而 ``ok()`` 忽略它（``
 #: ../../source/evidence/capabilities.rst:108 22bd130e4b47492ba907caf99eaada26
 msgid ""
 "a member a pack does not implement is reported, not failed "
-"(``conformance.hpp:210``)"
-msgstr "包没有实现的成员会被报告，而不是判失败（``conformance.hpp:210``）"
+"(``conformance.hpp:218``)"
+msgstr "包没有实现的成员会被报告，而不是判失败（``conformance.hpp:218``）"
 
 #: ../../source/evidence/capabilities.rst:110 e259da6594d148d88040d4135c244ab9
 msgid ""
@@ -345,8 +345,8 @@ msgstr ""
 #: ../../source/evidence/capabilities.rst:113 c049531d023e4a75a8ddbc19df01ddec
 msgid ""
 "a declared dimension product that disagrees with the case count fails "
-"(``conformance.hpp:205``)"
-msgstr "声明的维度乘积与用例数不一致即失败（``conformance.hpp:205``）"
+"(``conformance.hpp:213``)"
+msgstr "声明的维度乘积与用例数不一致即失败（``conformance.hpp:213``）"
 
 #: ../../source/evidence/capabilities.rst:115 d67daee549594063a9f4d615979d400a
 msgid "``Conformance.IncompletePacksAreNamedNotSilent``"

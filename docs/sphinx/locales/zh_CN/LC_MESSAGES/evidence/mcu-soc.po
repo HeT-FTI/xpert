@@ -25,13 +25,17 @@ msgstr "MCU 与 SoC 基准状态"
 
 #: ../../source/evidence/mcu-soc.rst:4 80e6d7f377d3429f9671cf9179985d3b
 msgid ""
-"The target split is not yet a performance claim. The project has no MCU "
-"or SoC hardware measurements for these cases. A simulator can check "
-"behaviour, but cannot supply the physical timing or memory evidence "
-"needed to decide whether a target meets its budget."
+"The target split is not yet a performance claim. The only hardware "
+"measurement is the rule engine's per-call latency from CI run "
+"51541863127 (commit ``c95a3ec``), on two Cortex-M and four Linux boards; "
+"the report is a CI artifact and is not committed here, and there is no "
+"memory evidence. A simulator can check behaviour, but cannot supply the "
+"physical timing or memory evidence needed to decide whether a target "
+"meets its budget."
 msgstr ""
-"当前的目标平台分工尚不是性能声明。这些用例还没有 MCU 或 SoC "
-"真机测量数据。模拟器可以检查行为，但无法提供判定目标是否满足预算所需的真实时延或内存证据。"
+"当前的目标平台分工尚不是性能声明。唯一的硬件测量，是 CI run 51541863127（提交 ``c95a3ec``）"
+"在两块 Cortex-M 板和四块 Linux 板上测得的规则引擎单次调用延迟；该报告是 CI 制品，没有提交在这里，"
+"也没有内存方面的证据。模拟器可以检查行为，但无法提供判定目标是否满足预算所需的真实时延或内存证据。"
 
 #: ../../source/evidence/mcu-soc.rst:10 6885c9b19a8a45ff8c98efe6a2f3929c
 msgid "Current cases"

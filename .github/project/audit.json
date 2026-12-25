@@ -54,6 +54,29 @@
     "all": 85,
     "core": 95
   },
+  "deviations": [
+    {
+      "id": "module-annotations-and-blank-lines",
+      "standards": ["module annotations (@exporter/@attacher, Conan::ImportStart/End)", "two blank lines between global objects"],
+      "why": "both exist for the module generator in conanfile.py, which is off (metadata.json generate_modules_inplace false) and cannot run on this layout: it maps src/<dir>/<name>.cpp to include/<dir>/<name>.hpp, while the headers live under include/xpert/ (conanfile.py:171; the same holds for the foc library, which carries the annotations anyway). Tried in a scratch copy: with the switch on, conan inspect fails with FileNotFoundError on include/api/bridge.hpp; with the mapping patched and unpaired sources skipped, only 3 of the 4 translation units (json, model, clock) pair with a header, the other 33 headers never reach a module, and without the markers the generated .cppm is a shuffle of code lines that cannot compile. Adding the markers now would be inert metadata that nothing can exercise, and it moves every line in 44 files, so the 319 line pins in 37 files and the prose citations would have to be remapped for no checkable gain",
+      "evidence": ["conanfile.py", "metadata.json", "include/xpert/engine/bayes/infer.hpp"],
+      "exit": "when the generator's path mapping is fixed or generate_modules_inplace is turned on; then annotate, space the objects, and remap the citations in one commit"
+    }
+  ],
+  "accepted_readings": [
+    {
+      "id": "header-only-pairing",
+      "standards": ["paired naming (.h<->.c, .hpp<->.cpp)"],
+      "why": "33 of 36 .hpp are engine, pack and example headers with no translation unit by design (a rule pack is a type, the Bayesian schema is header-only), and the C ABI header xpert_api.h is implemented by src/api/bridge.cpp. The delivered foc library keeps 52 of its 95 headers header-only on the same footing and was audited as a pass with a note",
+      "evidence": ["include/xpert/api/xpert_api.h", "src/api/bridge.cpp", "include/xpert/pack/domain_list.hpp"]
+    },
+    {
+      "id": "comment-shape-parity",
+      "standards": ["comment shape (one line per comment or docstring in .py/.yml)"],
+      "why": "the rule is written only in the het-audit skill, not in CONTRIBUTING or the shared conventions. The delivered foc library carries the same pattern (350 multi-line comments and docstrings, 255 of them in .github/project) and was accepted; here the gates under .github/project/ keep multi-line rationale that records why a check exists and what once went wrong",
+      "evidence": [".github/project/audit_gate.py", ".github/project/ci.sh"]
+    }
+  ],
   "kinds": {
     "aud1": {
       "title": "engineering standards (CI)",
